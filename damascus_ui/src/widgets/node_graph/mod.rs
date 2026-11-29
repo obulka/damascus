@@ -125,12 +125,14 @@ impl From<NodeGraphMessage> for iced::Task<NodeGraphMessage> {
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 #[serde(default)]
 pub struct NodeGraph {
+    pan_zoom: PanZoom,
     #[serde(skip)]
     context: Arc<Mutex<NodeGraphContext>>,
     #[serde(skip)]
     viewport_context: Arc<Mutex<Viewports>>,
-    pan_zoom: PanZoom,
+    #[serde(skip)]
     selection_box: SelectionBox,
+    #[serde(skip)]
     node_search: Search<NodeData>,
     #[serde(skip)]
     connection_in_progress: (Option<InputId>, Option<OutputId>),
@@ -141,21 +143,24 @@ pub struct NodeGraph {
     #[serde(skip)]
     searching_for_node: bool,
     #[serde(skip)]
+    requesting_redraw: bool,
+    #[serde(skip)]
     style: Style,
 }
 
 impl Default for NodeGraph {
     fn default() -> Self {
         Self {
+            pan_zoom: PanZoom::default(),
             context: Arc::default(),
             viewport_context: Arc::default(),
-            pan_zoom: PanZoom::default(),
             selection_box: SelectionBox::default(),
             node_search: Search::default(),
             connection_in_progress: (None, None),
             dragging_nodes: false,
             dragged_nodes: false,
             searching_for_node: false,
+            requesting_redraw: false,
             style: Style::default(),
         }
     }
@@ -1417,7 +1422,7 @@ impl iced::widget::canvas::Program<NodeGraphMessage> for NodeGraph {
         bounds: iced::Rectangle,
         _cursor: iced::mouse::Cursor,
     ) -> Option<iced::widget::Action<NodeGraphMessage>> {
-        if *state != bounds {
+        if self.requesting_redraw || *state != bounds {
             *state = bounds;
             Some(iced::widget::Action::publish(
                 PanZoomMessage::Resize(Rectangle {
@@ -1489,6 +1494,8 @@ impl Widget<NodeGraphMessage> for NodeGraph {
             self.viewport_context = Arc::clone(&context.viewports);
         }
 
+        self.requesting_redraw = true;
+
         self.pan_zoom.on_create(context);
         self.selection_box.on_create(context);
     }
@@ -1528,10 +1535,18 @@ impl Widget<NodeGraphMessage> for NodeGraph {
                 }
                 _ => iced::Task::none(),
             },
-            NodeGraphMessage::PanZoom(pan_zoom_message) => self
-                .pan_zoom
-                .update(context, pan_zoom_message)
-                .map(|pan_zoom_message| pan_zoom_message.into()),
+            NodeGraphMessage::PanZoom(pan_zoom_message) => {
+                match pan_zoom_message {
+                    PanZoomMessage::Resize(_) => {
+                        self.requesting_redraw = false;
+                    }
+                    _ => {}
+                }
+
+                self.pan_zoom
+                    .update(context, pan_zoom_message)
+                    .map(|pan_zoom_message| pan_zoom_message.into())
+            }
             NodeGraphMessage::SelectionBox(selection_box_message) => self
                 .selection_box
                 .update(context, selection_box_message)

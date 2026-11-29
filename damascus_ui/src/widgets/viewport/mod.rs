@@ -41,6 +41,7 @@ impl fmt::Display for ViewportId {
 }
 
 #[derive(Clone, Debug, Default, serde::Serialize, serde::Deserialize)]
+#[serde(default)]
 pub struct ViewportContext {
     pub active_view: Option<u32>,
     pub views: HashMap<u32, OutputId>,
@@ -293,6 +294,8 @@ pub struct Viewport {
     context: Arc<Mutex<Viewports>>,
     viewport_primitive: ViewportPrimitive,
     pan_zoom: PanZoom,
+    #[serde(skip)]
+    requesting_redraw: bool,
 }
 
 impl Default for Viewport {
@@ -301,6 +304,7 @@ impl Default for Viewport {
             context: Arc::default(),
             viewport_primitive: ViewportPrimitive::default(),
             pan_zoom: PanZoom::default(),
+            requesting_redraw: false,
         }
     }
 }
@@ -439,7 +443,7 @@ impl iced::widget::shader::Program<ViewportMessage> for Viewport {
         bounds: iced::Rectangle,
         _cursor: iced::mouse::Cursor,
     ) -> Option<iced::widget::Action<ViewportMessage>> {
-        if *state != bounds {
+        if self.requesting_redraw || *state != bounds {
             *state = bounds;
             Some(iced::widget::Action::publish(
                 PanZoomMessage::Resize(Rectangle {
@@ -486,6 +490,8 @@ impl Widget<ViewportMessage> for Viewport {
             self.create_viewport(context);
         }
 
+        self.requesting_redraw = true;
+
         self.pan_zoom.on_create(context);
     }
 
@@ -506,10 +512,18 @@ impl Widget<ViewportMessage> for Viewport {
                 }
                 _ => iced::Task::none(),
             },
-            ViewportMessage::PanZoom(pan_zoom_message) => self
-                .pan_zoom
-                .update(context, pan_zoom_message)
-                .map(|pan_zoom_message| pan_zoom_message.into()),
+            ViewportMessage::PanZoom(pan_zoom_message) => {
+                match pan_zoom_message {
+                    PanZoomMessage::Resize(_) => {
+                        self.requesting_redraw = false;
+                    }
+                    _ => {}
+                }
+
+                self.pan_zoom
+                    .update(context, pan_zoom_message)
+                    .map(|pan_zoom_message| pan_zoom_message.into())
+            }
             ViewportMessage::GainChanged(gain) => {
                 self.viewport_primitive.gain = gain;
                 iced::Task::none()

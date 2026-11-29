@@ -10,6 +10,7 @@ use damascus::geometry::{ray::Ray2d, rectangle::Rectangle};
 use crate::{type_conversion::ToPath, widgets::pan_zoom::PanZoom};
 
 #[derive(Clone, Debug, Default, serde::Serialize, serde::Deserialize)]
+#[serde(default)]
 pub struct NodeContext {
     pub label: String,
     pub shape: Rectangle,

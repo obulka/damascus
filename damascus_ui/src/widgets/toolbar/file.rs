@@ -6,10 +6,12 @@
 use std::{
     fmt,
     fs::File,
-    io::{BufReader, Read, Write},
+    io::{BufReader, Write},
 };
 
 use macro_rules_attribute::derive;
+use serde::Deserialize;
+use serde_json::de::Deserializer;
 
 use damascus::Enumerator;
 
@@ -131,21 +133,14 @@ pub fn load_path(context: &mut Context, file_path: String) -> FileResult<bool> {
     let Ok(file) = File::open(&file_path) else {
         return Err(FileErrors::FileOpenError(file_path));
     };
-    let mut buf_reader = BufReader::new(file);
-    let mut contents = String::new();
-    let Ok(_) = buf_reader.read_to_string(&mut contents) else {
+
+    let mut deserializer = Deserializer::from_reader(BufReader::new(file));
+
+    let Ok(_) = Context::deserialize_in_place(&mut deserializer, context) else {
         return Err(FileErrors::FileReadError(file_path));
     };
 
-    match serde_json::from_str(&contents) {
-        Ok(state) => {
-            *context = state;
-            context.update(file_path);
-
-            Ok(true)
-        }
-        Err(error) => Err(FileErrors::DeserializationError(error.to_string())),
-    }
+    Ok(true)
 }
 
 pub fn load(context: &mut Context) -> FileResult<bool> {

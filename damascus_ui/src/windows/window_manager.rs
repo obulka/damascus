@@ -129,7 +129,6 @@ impl Widget<WindowManagerMessage> for WindowManager {
                         let mut task = iced::Task::none();
 
                         if let Some(main_window_id) = &self.main_window_id
-                            && let Some(window) = self.windows.get_mut(main_window_id)
                             && let Some(window_context) = windows_to_restore.next()
                         {
                             task = iced::Task::done(
@@ -139,20 +138,6 @@ impl Widget<WindowManagerMessage> for WindowManager {
                                 )
                                 .into(),
                             );
-
-                            if let Some(window_position) = window.position {
-                                // TODO this doesnt work on wayland
-                                task = task.chain(iced::window::move_to(
-                                    *main_window_id,
-                                    iced::Point::from_glam(&window_position),
-                                ));
-                            }
-                            if let Some(window_size) = window.size {
-                                task = task.chain(iced::window::resize(
-                                    *main_window_id,
-                                    iced::Size::from_glam(&window_size),
-                                ));
-                            }
                         }
 
                         task = task.chain(iced::Task::batch(
@@ -195,6 +180,7 @@ impl Widget<WindowManagerMessage> for WindowManager {
                             iced::window::Event::Moved(point) => {
                                 if let Some(window) = self.windows.get_mut(&id) {
                                     window.position = Some(point.to_glam());
+                                    println!("{:?}", window.position);
                                 }
                             }
                             iced::window::Event::Resized(size) => {
@@ -204,7 +190,7 @@ impl Widget<WindowManagerMessage> for WindowManager {
                             }
                             // iced::window::Event::Rescaled(scale) => {
                             // }
-                            // iced::window::Event::RedrawRequested(Instant),
+                            // iced::window::Event::RedrawRequested(instant) => {}
                             // iced::window::Event::CloseRequested,
                             iced::window::Event::Focused => self.focused_window_id = Some(id),
                             iced::window::Event::Unfocused => {
@@ -252,13 +238,34 @@ impl Widget<WindowManagerMessage> for WindowManager {
                         self.windows
                             .insert(id, window.map_or(Window::new(), |window| window));
 
+                        // TODO this doesnt work on wayland
+                        // let mut resize_task: Option<iced::Task<WindowMessage>> = None;
+                        // let mut reposition_task: Option<iced::Task<WindowMessage>> = None;
                         if let Some(window) = self.windows.get_mut(&id) {
                             window.on_create(context);
+
+                            //     if let Some(window_size) = window.size {
+                            //         resize_task = Some(iced::window::resize(
+                            //             id,
+                            //             iced::Size::from_glam(&window_size),
+                            //         ));
+                            //     }
+                            //     if let Some(window_position) = window.position {
+                            //         // TODO this doesnt work on wayland
+                            //         reposition_task = Some(iced::window::move_to(
+                            //             id,
+                            //             iced::Point::from_glam(&window_position),
+                            //         ));
+                            //     }
                         }
 
-                        iced::Task::batch(std::iter::once(focus_input).chain(std::iter::once(
-                            iced::Task::done(WindowMessage::UpdateTitle),
-                        )))
+                        iced::Task::batch(
+                            std::iter::once(focus_input).chain(std::iter::once(iced::Task::done(
+                                WindowMessage::UpdateTitle,
+                            ))),
+                            // .chain(resize_task)
+                            // .chain(reposition_task),
+                        )
                     }
                     WindowMessage::Close(id) => iced::window::close(id),
                     WindowMessage::Closed(id) => {

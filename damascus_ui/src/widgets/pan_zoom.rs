@@ -22,23 +22,29 @@ pub enum PanZoomMessage {
 }
 
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+#[serde(default)]
 pub struct PanZoom {
-    pub panning: bool,
     zoom: f32,
     reciprocal_zoom: f32,
     pub pan: Vec2,
+    #[serde(skip)]
+    pub panning: bool,
+    #[serde(skip)]
     pub previous_cursor_position: Vec2,
+    #[serde(skip)]
     pub cursor_position: Vec2,
+    #[serde(skip)]
+    // TODO wouldn't skip this if resizing windows programmatically worked on wayland
     bounds: Rectangle,
 }
 
 impl Default for PanZoom {
     fn default() -> Self {
         Self {
-            panning: false,
             zoom: 1.0,
             reciprocal_zoom: 1.0,
             pan: Vec2::ZERO,
+            panning: false,
             previous_cursor_position: Vec2::ZERO,
             cursor_position: Vec2::ZERO,
             bounds: Rectangle::default(),

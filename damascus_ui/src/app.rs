@@ -9,7 +9,7 @@ use std::{
 };
 
 use iced;
-use serde_hashkey::{Key, OrderedFloatPolicy, to_key_with_ordered_float};
+use serde_hashkey::{Error, Key, OrderedFloatPolicy, Result, to_key_with_ordered_float};
 
 use crate::{
     widgets::{
@@ -162,8 +162,12 @@ impl Context {
         self.working_file = Some(working_file);
     }
 
+    pub fn hash(&self) -> Result<Key<OrderedFloatPolicy>, Error> {
+        to_key_with_ordered_float(&(&self.window_manager_context, &self.node_graph))
+    }
+
     pub fn update_hash(&mut self) {
-        self.working_file_hash = to_key_with_ordered_float(&self.window_manager_context).ok();
+        self.working_file_hash = self.hash().ok();
     }
 
     pub fn update(&mut self, working_file: String) {
@@ -173,7 +177,7 @@ impl Context {
 
     pub fn dirty(&self) -> bool {
         if let Some(working_file_hash) = &self.working_file_hash
-            && let Ok(current_hash) = to_key_with_ordered_float(&self.window_manager_context)
+            && let Ok(current_hash) = self.hash()
         {
             return current_hash != *working_file_hash;
         }

@@ -227,7 +227,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
         _window_id: iced::window::Id,
         style: &'a Style,
     ) -> iced::Element<'a, StyleEditorMessage> {
-        let theme = style.pick_list(
+        let theme = style.enumerator(
             StyleEditorFields::Theme.variant_label(),
             style.theme,
             |theme| -> StyleEditorMessage { StyleEditorData::Theme(theme).into() },

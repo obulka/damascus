@@ -23,7 +23,7 @@ use damascus::{
         },
         outputs::OutputId,
     },
-    naming_convensions::snake_from_pascal,
+    naming_conventions::snake_from_pascal,
 };
 
 use crate::{

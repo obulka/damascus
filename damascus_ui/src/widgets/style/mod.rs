@@ -15,8 +15,9 @@ use macro_rules_attribute::derive;
 use num_traits::{AsPrimitive, Bounded, FromPrimitive, Num, NumAssignOps};
 
 use damascus::{
-    Enumerator,
+    Enum, Enumerator,
     data_types::{ExpressionData, Float, Mat3, Mat4, UnsignedInteger, Vec2, Vec3, Vec4},
+    naming_conventions::pascal_label_from_pascal,
 };
 
 use crate::{icons::Icons, widgets::menu};
@@ -453,39 +454,37 @@ impl Style {
         .padding(self.padding())
     }
 
-    pub fn pick_list<'a, E, F, Message>(
+    pub fn pick_list<'a, F, Message>(
         &'a self,
         name: impl iced::widget::text::IntoFragment<'a>,
-        picked: E,
+        enumerator: &Enum,
         on_change: F,
         tooltip: impl iced::widget::text::IntoFragment<'a>,
     ) -> iced::Element<'a, Message>
     where
-        E: Enumerator,
-        F: Fn(E) -> Message + Copy + 'static,
+        F: Fn(String) -> Message + 'static,
         Message: Clone + 'a,
     {
         iced::widget::row![
             self.tooltip_label(name, tooltip),
             iced::widget::pick_list(
-                E::iter()
-                    .map(|variant| variant.variant_pascal_label())
+                enumerator
+                    .variants
+                    .iter()
+                    .map(|variant| pascal_label_from_pascal(variant))
                     .collect::<Vec<String>>(),
-                Some(picked.variant_pascal_label()),
+                Some(pascal_label_from_pascal(&enumerator.variant)),
                 move |mut value| -> Message {
                     value = value.chars().filter(|c| !c.is_whitespace()).collect();
-                    on_change(match E::from_str(&value) {
-                        Ok(variant) => variant,
-                        Err(_parse_error) => E::default(),
-                    })
+                    on_change(value)
                 },
             )
+            .text_size(self.text_size())
             .width(iced::Length::FillPortion(4))
             .style(
                 |theme: &iced::Theme, status| -> iced::widget::pick_list::Style {
                     let base: iced::widget::pick_list::Style =
                         iced::widget::pick_list::default(theme, status);
-
                     iced::widget::pick_list::Style {
                         border: iced::border::rounded(self.border_width()),
                         ..base
@@ -503,6 +502,31 @@ impl Style {
         .align_y(iced::Alignment::Center)
         .spacing(self.spacing())
         .into()
+    }
+
+    pub fn enumerator<'a, E, F, Message>(
+        &'a self,
+        name: impl iced::widget::text::IntoFragment<'a>,
+        picked: E,
+        on_change: F,
+        tooltip: impl iced::widget::text::IntoFragment<'a>,
+    ) -> iced::Element<'a, Message>
+    where
+        E: Enumerator,
+        F: Fn(E) -> Message + Copy + 'static,
+        Message: Clone + 'a,
+    {
+        self.pick_list(
+            name,
+            &Enum::from(picked),
+            move |value| -> Message {
+                on_change(match E::from_str(&value) {
+                    Ok(variant) => variant,
+                    Err(_parse_error) => E::default(),
+                })
+            },
+            tooltip,
+        )
     }
 
     pub fn text_input<'a, Message>(
@@ -569,6 +593,48 @@ impl Style {
             }),
             format!("={:.3}", value.value()),
         )
+    }
+
+    pub fn slider<'a, T, Message>(
+        &'a self,
+        name: impl iced::widget::text::IntoFragment<'a>,
+        suggested_range: RangeInclusive<T>,
+        _limit_range: impl RangeBounds<T>,
+        value: &impl ExpressionData<T>,
+        step: T,
+        on_input: impl Fn(String) -> Message + 'a,
+        on_change: impl Fn(T) -> Message + 'static,
+        tooltip: impl iced::widget::text::IntoFragment<'a>,
+        scale_portion: u16,
+    ) -> iced::Element<'a, Message>
+    where
+        T: Num
+            + NumAssignOps
+            + PartialOrd
+            + Display
+            + Debug
+            + FromStr
+            + Clone
+            + Bounded
+            + FromPrimitive
+            + From<u8>
+            + Copy
+            + 'static,
+        <T as FromStr>::Err: std::fmt::Debug,
+        Message: Clone + Default + 'a,
+        f64: AsPrimitive<T> + From<T> + 'a,
+    {
+        iced::widget::row![
+            self.tooltip_label(name, tooltip),
+            self.number_input(value, on_input, scale_portion),
+            iced::widget::slider(suggested_range, value.value(), on_change)
+                .step(step)
+                .width(iced::Length::FillPortion(3 * scale_portion))
+                .height(self.text_size() + 2. * self.padding()),
+        ]
+        .align_y(iced::Alignment::Center)
+        .spacing(self.spacing())
+        .into()
     }
 
     pub fn vec2<'a, T, Message>(
@@ -892,55 +958,13 @@ impl Style {
         .into()
     }
 
-    pub fn slider<'a, T, Message>(
-        &'a self,
-        name: impl iced::widget::text::IntoFragment<'a>,
-        suggested_range: RangeInclusive<T>,
-        _limit_range: impl RangeBounds<T>,
-        value: &impl ExpressionData<T>,
-        step: T,
-        on_input: impl Fn(String) -> Message + 'a,
-        on_change: impl Fn(T) -> Message + 'static,
-        tooltip: impl iced::widget::text::IntoFragment<'a>,
-        scale_portion: u16,
-    ) -> iced::Element<'a, Message>
-    where
-        T: Num
-            + NumAssignOps
-            + PartialOrd
-            + Display
-            + Debug
-            + FromStr
-            + Clone
-            + Bounded
-            + FromPrimitive
-            + From<u8>
-            + Copy
-            + 'static,
-        <T as FromStr>::Err: std::fmt::Debug,
-        Message: Clone + Default + 'a,
-        f64: AsPrimitive<T> + From<T> + 'a,
-    {
-        iced::widget::row![
-            self.tooltip_label(name, tooltip),
-            self.number_input(value, on_input, scale_portion),
-            iced::widget::slider(suggested_range, value.value(), on_change)
-                .step(step)
-                .width(iced::Length::FillPortion(3 * scale_portion))
-                .height(self.text_size() + 2. * self.padding()),
-        ]
-        .align_y(iced::Alignment::Center)
-        .spacing(self.spacing())
-        .into()
-    }
-
     pub fn dropdown_menu<'a, T, L, Message>(
         &'a self,
         options: L,
         menu_title: String,
         icon: Option<iced_core::Svg>,
         on_select: impl Fn(T) -> Message + 'a,
-    ) -> iced::Element<'a, Message>
+    ) -> menu::DropdownMenu<'a, T, L, Message>
     where
         T: ToString + PartialEq + Clone + 'a,
         L: Borrow<[T]> + 'a,
@@ -960,7 +984,6 @@ impl Style {
                     ..iced::overlay::menu::default(theme)
                 }
             })
-            .into()
     }
 
     // pub fn colour_picker<'a, Message: Clone + 'static>(

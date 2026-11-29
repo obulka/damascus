@@ -27,11 +27,11 @@ pub mod graph;
 pub mod lights;
 pub mod materials;
 pub mod math;
-pub mod naming_convensions;
+pub mod naming_conventions;
 pub mod textures;
 pub mod time;
 
-use naming_convensions::{
+use naming_conventions::{
     camel_from_pascal, camel_snake_from_pascal, cobol_from_pascal, flat_from_pascal,
     kebab_from_pascal, label_from_pascal, pascal_label_from_pascal, pascal_snake_from_pascal,
     screaming_snake_from_pascal, snake_from_pascal, split_pascal_words, train_from_pascal,
@@ -144,6 +144,11 @@ impl Enum {
             Ok(variant) => variant,
             _ => E::default(),
         }
+    }
+
+    pub fn with_variant(mut self, variant: String) -> Self {
+        self.variant = variant;
+        self
     }
 }
 

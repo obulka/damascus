@@ -2,73 +2,76 @@
   "default_style": {
     "text_size": {
       "value": 14.0,
-      "expression": ""
+      "expression": null
     },
     "scale": {
       "value": 1.0,
-      "expression": ""
+      "expression": null
     },
     "border_width": {
       "value": 2.0,
-      "expression": ""
+      "expression": null
     },
     "theme": "Dracula",
     "spacing": {
       "value": 3.0,
-      "expression": ""
+      "expression": null
     },
     "padding": {
       "value": 3.0,
-      "expression": ""
+      "expression": null
     },
-    "icon_size": 14,
+    "icon_size": {
+      "value": 14,
+      "expression": null
+    },
     "leeway": {
       "value": 5.0,
-      "expression": ""
+      "expression": null
     },
     "modal_opacity": {
       "value": 0.69,
-      "expression": ""
+      "expression": null
     },
     "float_input_step": {
       "value": 0.0001,
-      "expression": ""
+      "expression": null
     },
     "viewer_zoom_sensitivity": {
       "value": 0.1,
-      "expression": ""
+      "expression": null
     },
     "text_zoom_cutoff": {
       "value": 2.0,
-      "expression": ""
+      "expression": null
     },
     "connection_line_width": {
       "value": 3.5,
-      "expression": ""
+      "expression": null
     },
     "inactive_connection_line_scale": {
       "value": 0.5,
-      "expression": ""
+      "expression": null
     },
     "node_input_radius": {
       "value": 5.0,
-      "expression": ""
+      "expression": null
     },
     "node_output_radius": {
       "value": 5.0,
-      "expression": ""
+      "expression": null
     },
     "node_selected_border_width": {
       "value": 3.0,
-      "expression": ""
+      "expression": null
     },
     "selection_box_border_width": {
       "value": 2.0,
-      "expression": ""
+      "expression": null
     },
     "selection_box_alpha": {
       "value": 0.1,
-      "expression": ""
+      "expression": null
     }
   },
   "working_file": "/home/ob1/software/rust/damascus/assets/example_scenes/new_ui_test.dam",
@@ -78,80 +81,83 @@
       {
         "position": null,
         "size": [
-          1292.0,
-          837.0
+          2625.0,
+          1191.0
         ],
-        "title": "damascus - /home/ob1/software/rust/damascus/assets/example_scenes/new_ui_test.dam*",
+        "title": "damascus",
         "style": {
           "text_size": {
             "value": 14.0,
-            "expression": ""
+            "expression": null
           },
           "scale": {
             "value": 1.0,
-            "expression": ""
+            "expression": null
           },
           "border_width": {
             "value": 2.0,
-            "expression": ""
+            "expression": null
           },
           "theme": "Dracula",
           "spacing": {
             "value": 3.0,
-            "expression": ""
+            "expression": null
           },
           "padding": {
             "value": 3.0,
-            "expression": ""
+            "expression": null
           },
-          "icon_size": 14,
+          "icon_size": {
+            "value": 14,
+            "expression": null
+          },
           "leeway": {
             "value": 5.0,
-            "expression": ""
+            "expression": null
           },
           "modal_opacity": {
             "value": 0.69,
-            "expression": ""
+            "expression": null
           },
           "float_input_step": {
             "value": 0.0001,
-            "expression": ""
+            "expression": null
           },
           "viewer_zoom_sensitivity": {
             "value": 0.1,
-            "expression": ""
+            "expression": null
           },
           "text_zoom_cutoff": {
             "value": 2.0,
-            "expression": ""
+            "expression": null
           },
           "connection_line_width": {
             "value": 3.5,
-            "expression": ""
+            "expression": null
           },
           "inactive_connection_line_scale": {
             "value": 0.5,
-            "expression": ""
+            "expression": null
           },
           "node_input_radius": {
             "value": 5.0,
-            "expression": ""
+            "expression": null
           },
           "node_output_radius": {
             "value": 5.0,
-            "expression": ""
+            "expression": null
           },
           "node_selected_border_width": {
             "value": 3.0,
-            "expression": ""
+            "expression": null
           },
           "selection_box_border_width": {
             "value": 2.0,
-            "expression": ""
+            "expression": null
           },
           "selection_box_alpha": {
             "value": 0.1,
-            "expression": ""
+            "expression": null
           }
         },
         "panel": {
@@ -181,19 +187,19 @@
                             ],
                             "gain": {
                               "value": 1.0,
-                              "expression": ""
+                              "expression": null
                             },
                             "gamma": {
                               "value": 1.0,
-                              "expression": ""
+                              "expression": null
                             }
                           },
                           "pan_zoom": {
-                            "zoom": 1.4918245,
-                            "reciprocal_zoom": 0.67032015,
+                            "zoom": 2.2255363,
+                            "reciprocal_zoom": 0.44932988,
                             "pan": [
-                              -48.38561,
-                              2.048864
+                              -149.48254,
+                              40.177353
                             ]
                           }
                         }
@@ -208,11 +214,11 @@
                       {
                         "NodeGraph": {
                           "pan_zoom": {
-                            "zoom": 1.2214024,
-                            "reciprocal_zoom": 0.818731,
+                            "zoom": 1.0,
+                            "reciprocal_zoom": 1.0,
                             "pan": [
-                              95.94776,
-                              72.89441
+                              -12.058594,
+                              46.390625
                             ]
                           }
                         }
@@ -252,11 +258,11 @@
       },
       {
         "value": {
-          "label": "Axis1v1",
+          "label": "Primitive1v1",
           "shape": {
             "center": [
-              -64.39877,
-              131.46143
+              -187.89453,
+              51.856262
             ],
             "size": [
               100.0,
@@ -268,11 +274,11 @@
       },
       {
         "value": {
-          "label": "Primitive2v1",
+          "label": "Camera2v1",
           "shape": {
             "center": [
-              -75.48811,
-              31.469795
+              -378.46094,
+              107.688354
             ],
             "size": [
               100.0,
@@ -287,8 +293,8 @@
           "label": "Scene3v1",
           "shape": {
             "center": [
-              -74.54297,
-              -95.667175
+              -191.71875,
+              -89.90149
             ],
             "size": [
               100.0,
@@ -300,11 +306,11 @@
       },
       {
         "value": {
-          "label": "RayMarcher4v1",
+          "label": "Light4v1",
           "shape": {
             "center": [
-              -78.80469,
-              -180.1828
+              -75.37891,
+              55.93445
             ],
             "size": [
               100.0,
@@ -316,11 +322,11 @@
       },
       {
         "value": {
-          "label": "Camera5v1",
+          "label": "RayMarcher5v1",
           "shape": {
             "center": [
-              -284.59125,
-              9.688
+              -180.98047,
+              -175.08118
             ],
             "size": [
               100.0,
@@ -335,28 +341,8 @@
           "label": "Axis6v1",
           "shape": {
             "center": [
-              -286.829,
-              96.06224
-            ],
-            "size": [
-              100.0,
-              33.0
-            ]
-          }
-        },
-        "version": 1
-      },
-      {
-        "value": null,
-        "version": 0
-      },
-      {
-        "value": {
-          "label": "Light8v1",
-          "shape": {
-            "center": [
-              78.94922,
-              21.094543
+              -503.25,
+              189.95007
             ],
             "size": [
               100.0,
@@ -391,21 +377,7 @@
               {
                 "idx": 4,
                 "version": 1
-              }
-            ],
-            "output_ids": [
-              {
-                "idx": 1,
-                "version": 1
-              }
-            ],
-            "data": "Axis"
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "input_ids": [
+              },
               {
                 "idx": 5,
                 "version": 1
@@ -569,7 +541,21 @@
               {
                 "idx": 45,
                 "version": 1
-              },
+              }
+            ],
+            "output_ids": [
+              {
+                "idx": 1,
+                "version": 1
+              }
+            ],
+            "data": "Primitive"
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "input_ids": [
               {
                 "idx": 46,
                 "version": 1
@@ -585,21 +571,7 @@
               {
                 "idx": 49,
                 "version": 1
-              }
-            ],
-            "output_ids": [
-              {
-                "idx": 2,
-                "version": 1
-              }
-            ],
-            "data": "Primitive"
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "input_ids": [
+              },
               {
                 "idx": 50,
                 "version": 1
@@ -613,35 +585,31 @@
                 "version": 1
               },
               {
-                "idx": 91,
-                "version": 3
+                "idx": 53,
+                "version": 1
               },
               {
                 "idx": 54,
-                "version": 3
+                "version": 1
               },
               {
-                "idx": 53,
-                "version": 3
+                "idx": 55,
+                "version": 1
               }
             ],
             "output_ids": [
               {
-                "idx": 3,
+                "idx": 2,
                 "version": 1
               }
             ],
-            "data": "Scene"
+            "data": "Camera"
           },
           "version": 1
         },
         {
           "value": {
             "input_ids": [
-              {
-                "idx": 55,
-                "version": 1
-              },
               {
                 "idx": 56,
                 "version": 1
@@ -662,6 +630,24 @@
                 "idx": 60,
                 "version": 1
               },
+              {
+                "idx": 72,
+                "version": 1
+              }
+            ],
+            "output_ids": [
+              {
+                "idx": 3,
+                "version": 1
+              }
+            ],
+            "data": "Scene"
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "input_ids": [
               {
                 "idx": 61,
                 "version": 1
@@ -697,6 +683,14 @@
               {
                 "idx": 69,
                 "version": 1
+              },
+              {
+                "idx": 70,
+                "version": 1
+              },
+              {
+                "idx": 71,
+                "version": 1
               }
             ],
             "output_ids": [
@@ -705,25 +699,13 @@
                 "version": 1
               }
             ],
-            "data": "RayMarcher"
+            "data": "Light"
           },
           "version": 1
         },
         {
           "value": {
             "input_ids": [
-              {
-                "idx": 70,
-                "version": 1
-              },
-              {
-                "idx": 71,
-                "version": 1
-              },
-              {
-                "idx": 72,
-                "version": 1
-              },
               {
                 "idx": 73,
                 "version": 1
@@ -751,21 +733,7 @@
               {
                 "idx": 79,
                 "version": 1
-              }
-            ],
-            "output_ids": [
-              {
-                "idx": 5,
-                "version": 1
-              }
-            ],
-            "data": "Camera"
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "input_ids": [
+              },
               {
                 "idx": 80,
                 "version": 1
@@ -781,6 +749,52 @@
               {
                 "idx": 83,
                 "version": 1
+              },
+              {
+                "idx": 84,
+                "version": 1
+              },
+              {
+                "idx": 85,
+                "version": 1
+              },
+              {
+                "idx": 86,
+                "version": 1
+              },
+              {
+                "idx": 87,
+                "version": 1
+              }
+            ],
+            "output_ids": [
+              {
+                "idx": 5,
+                "version": 1
+              }
+            ],
+            "data": "RayMarcher"
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "input_ids": [
+              {
+                "idx": 88,
+                "version": 1
+              },
+              {
+                "idx": 89,
+                "version": 1
+              },
+              {
+                "idx": 90,
+                "version": 1
+              },
+              {
+                "idx": 91,
+                "version": 1
               }
             ],
             "output_ids": [
@@ -790,68 +804,6 @@
               }
             ],
             "data": "Axis"
-          },
-          "version": 1
-        },
-        {
-          "value": null,
-          "version": 2
-        },
-        {
-          "value": {
-            "input_ids": [
-              {
-                "idx": 92,
-                "version": 1
-              },
-              {
-                "idx": 93,
-                "version": 1
-              },
-              {
-                "idx": 94,
-                "version": 1
-              },
-              {
-                "idx": 95,
-                "version": 1
-              },
-              {
-                "idx": 96,
-                "version": 1
-              },
-              {
-                "idx": 97,
-                "version": 1
-              },
-              {
-                "idx": 98,
-                "version": 1
-              },
-              {
-                "idx": 99,
-                "version": 1
-              },
-              {
-                "idx": 100,
-                "version": 1
-              },
-              {
-                "idx": 101,
-                "version": 1
-              },
-              {
-                "idx": 102,
-                "version": 1
-              }
-            ],
-            "output_ids": [
-              {
-                "idx": 8,
-                "version": 1
-              }
-            ],
-            "data": "Light"
           },
           "version": 1
         }
@@ -867,160 +819,6 @@
               "idx": 1,
               "version": 1
             },
-            "name": "Axis",
-            "data": {
-              "Mat4": {
-                "x_axis": {
-                  "x": {
-                    "value": 1.0,
-                    "expression": ""
-                  },
-                  "y": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "z": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "w": {
-                    "value": 0.0,
-                    "expression": ""
-                  }
-                },
-                "y_axis": {
-                  "x": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "y": {
-                    "value": 1.0,
-                    "expression": ""
-                  },
-                  "z": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "w": {
-                    "value": 0.0,
-                    "expression": ""
-                  }
-                },
-                "z_axis": {
-                  "x": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "y": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "z": {
-                    "value": 1.0,
-                    "expression": ""
-                  },
-                  "w": {
-                    "value": 0.0,
-                    "expression": ""
-                  }
-                },
-                "w_axis": {
-                  "x": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "y": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "z": {
-                    "value": -3.0,
-                    "expression": "-3"
-                  },
-                  "w": {
-                    "value": 1.0,
-                    "expression": ""
-                  }
-                }
-              }
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 1,
-              "version": 1
-            },
-            "name": "Translate",
-            "data": {
-              "Vec3": {
-                "x": {
-                  "value": 0.0,
-                  "expression": "0"
-                },
-                "y": {
-                  "value": 0.0,
-                  "expression": ""
-                },
-                "z": {
-                  "value": -3.0,
-                  "expression": "-3"
-                }
-              }
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 1,
-              "version": 1
-            },
-            "name": "Rotate",
-            "data": {
-              "Vec3": {
-                "x": {
-                  "value": 0.0,
-                  "expression": ""
-                },
-                "y": {
-                  "value": 0.0,
-                  "expression": ""
-                },
-                "z": {
-                  "value": 0.0,
-                  "expression": ""
-                }
-              }
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 1,
-              "version": 1
-            },
-            "name": "UniformScale",
-            "data": {
-              "Float": {
-                "value": 1.0059,
-                "expression": ""
-              }
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 2,
-              "version": 1
-            },
             "name": "Child",
             "data": {
               "SceneGraphId": "None"
@@ -1031,7 +829,7 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "Material",
@@ -1044,13 +842,13 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "Shape",
             "data": {
               "Enum": {
-                "variant": "Sphere",
+                "variant": "Mandelbox",
                 "variants": [
                   "CappedCone",
                   "CappedTorus",
@@ -1086,14 +884,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "Radius",
             "data": {
               "Float": {
                 "value": 0.5,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1102,7 +900,7 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "Radii",
@@ -1110,15 +908,15 @@
               "Vec3": {
                 "x": {
                   "value": 0.5,
-                  "expression": ""
+                  "expression": null
                 },
                 "y": {
                   "value": 0.5,
-                  "expression": ""
+                  "expression": null
                 },
                 "z": {
                   "value": 0.5,
-                  "expression": ""
+                  "expression": null
                 }
               }
             }
@@ -1128,14 +926,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "Height",
             "data": {
               "Float": {
                 "value": 0.25,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1144,14 +942,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "HollowRadius",
             "data": {
               "Float": {
                 "value": 0.5,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1160,14 +958,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "HollowHeight",
             "data": {
               "Float": {
                 "value": 0.75,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1176,14 +974,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "SolidAngle",
             "data": {
               "Float": {
                 "value": 30.0,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1192,14 +990,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "Width",
             "data": {
               "Float": {
                 "value": 0.5,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1208,14 +1006,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "Depth",
             "data": {
               "Float": {
                 "value": 0.75,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1224,14 +1022,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "Thickness",
             "data": {
               "Float": {
                 "value": 0.05,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1240,14 +1038,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "CornerRadius",
             "data": {
               "Float": {
                 "value": 0.05,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1256,14 +1054,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "Base",
             "data": {
               "Float": {
                 "value": 0.5,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1272,7 +1070,7 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "Normal",
@@ -1280,15 +1078,15 @@
               "Vec3": {
                 "x": {
                   "value": 0.0,
-                  "expression": ""
+                  "expression": null
                 },
                 "y": {
                   "value": 0.0,
-                  "expression": ""
+                  "expression": null
                 },
                 "z": {
                   "value": 1.0,
-                  "expression": ""
+                  "expression": null
                 }
               }
             }
@@ -1298,14 +1096,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "NegativeHeight",
             "data": {
               "Float": {
                 "value": 0.25,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1314,14 +1112,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "PositiveHeight",
             "data": {
               "Float": {
                 "value": 0.25,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1330,14 +1128,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "Angle",
             "data": {
               "Float": {
                 "value": 30.0,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1346,14 +1144,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "LowerRadius",
             "data": {
               "Float": {
                 "value": 0.25,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1362,14 +1160,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "UpperRadius",
             "data": {
               "Float": {
                 "value": 0.125,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1378,14 +1176,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "RingRadius",
             "data": {
               "Float": {
                 "value": 0.3,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1394,14 +1192,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "TubeRadius",
             "data": {
               "Float": {
                 "value": 0.2,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1410,14 +1208,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "CapAngle",
             "data": {
               "Float": {
                 "value": 30.0,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1426,14 +1224,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "RadialExtent",
             "data": {
               "Float": {
                 "value": 0.5,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1442,14 +1240,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "Power",
             "data": {
               "Float": {
                 "value": 8.0,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1458,12 +1256,15 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "Iterations",
             "data": {
-              "UInt": 10
+              "UInt": {
+                "value": 10,
+                "expression": null
+              }
             }
           },
           "version": 1
@@ -1471,14 +1272,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "MaxSquareRadius",
             "data": {
               "Float": {
                 "value": 4.0,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1487,14 +1288,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "Scale",
             "data": {
               "Float": {
                 "value": -1.75,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1503,14 +1304,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "MinSquareRadius",
             "data": {
               "Float": {
                 "value": 0.001,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1519,14 +1320,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "FoldingLimit",
             "data": {
               "Float": {
                 "value": 0.8,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1535,7 +1336,7 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "EnableOrbitTrapColour",
@@ -1548,14 +1349,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "EdgeRadius",
             "data": {
               "Float": {
                 "value": 0.0,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1564,7 +1365,7 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "Repetition",
@@ -1584,57 +1385,23 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "NegativeRepetitions",
             "data": {
-              "UVec3": [
-                0,
-                0,
-                0
-              ]
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 2,
-              "version": 1
-            },
-            "name": "PositiveRepetitions",
-            "data": {
-              "UVec3": [
-                1,
-                1,
-                1
-              ]
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 2,
-              "version": 1
-            },
-            "name": "Spacing",
-            "data": {
-              "Vec3": {
+              "UVec3": {
                 "x": {
-                  "value": 1.0,
-                  "expression": ""
+                  "value": 0,
+                  "expression": null
                 },
                 "y": {
-                  "value": 1.0,
-                  "expression": ""
+                  "value": 0,
+                  "expression": null
                 },
                 "z": {
-                  "value": 1.0,
-                  "expression": ""
+                  "value": 0,
+                  "expression": null
                 }
               }
             }
@@ -1644,7 +1411,59 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
+              "version": 1
+            },
+            "name": "PositiveRepetitions",
+            "data": {
+              "UVec3": {
+                "x": {
+                  "value": 1,
+                  "expression": null
+                },
+                "y": {
+                  "value": 1,
+                  "expression": null
+                },
+                "z": {
+                  "value": 1,
+                  "expression": null
+                }
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 1,
+              "version": 1
+            },
+            "name": "Spacing",
+            "data": {
+              "Vec3": {
+                "x": {
+                  "value": 1.0,
+                  "expression": null
+                },
+                "y": {
+                  "value": 1.0,
+                  "expression": null
+                },
+                "z": {
+                  "value": 1.0,
+                  "expression": null
+                }
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 1,
               "version": 1
             },
             "name": "BoundingVolume",
@@ -1657,7 +1476,7 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "BlendType",
@@ -1677,14 +1496,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "BlendStrength",
             "data": {
               "Float": {
                 "value": 0.0,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1693,7 +1512,7 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "Mirror",
@@ -1710,7 +1529,7 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "Hollow",
@@ -1723,14 +1542,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "WallThickness",
             "data": {
               "Float": {
                 "value": 0.01,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -1739,7 +1558,7 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "Elongate",
@@ -1752,7 +1571,7 @@
         {
           "value": {
             "node_id": {
-              "idx": 2,
+              "idx": 1,
               "version": 1
             },
             "name": "Elongation",
@@ -1760,17 +1579,247 @@
               "Vec3": {
                 "x": {
                   "value": 0.0,
-                  "expression": ""
+                  "expression": null
                 },
                 "y": {
                   "value": 0.0,
-                  "expression": ""
+                  "expression": null
                 },
                 "z": {
                   "value": 0.0,
-                  "expression": ""
+                  "expression": null
                 }
               }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 1,
+              "version": 1
+            },
+            "name": "Axis",
+            "data": {
+              "Mat4": {
+                "x_axis": {
+                  "x": {
+                    "value": 1.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 0.0,
+                    "expression": null
+                  }
+                },
+                "y_axis": {
+                  "x": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 1.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 0.0,
+                    "expression": null
+                  }
+                },
+                "z_axis": {
+                  "x": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 1.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 0.0,
+                    "expression": null
+                  }
+                },
+                "w_axis": {
+                  "x": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 1.0,
+                    "expression": null
+                  }
+                }
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 2,
+              "version": 1
+            },
+            "name": "FocalLength",
+            "data": {
+              "Float": {
+                "value": 16.5009,
+                "expression": null
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 2,
+              "version": 1
+            },
+            "name": "FocalDistance",
+            "data": {
+              "Float": {
+                "value": 2.0,
+                "expression": null
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 2,
+              "version": 1
+            },
+            "name": "FStop",
+            "data": {
+              "Float": {
+                "value": 16.0,
+                "expression": null
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 2,
+              "version": 1
+            },
+            "name": "HorizontalAperture",
+            "data": {
+              "Float": {
+                "value": 24.576,
+                "expression": null
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 2,
+              "version": 1
+            },
+            "name": "NearPlane",
+            "data": {
+              "Float": {
+                "value": 0.1,
+                "expression": null
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 2,
+              "version": 1
+            },
+            "name": "FarPlane",
+            "data": {
+              "Float": {
+                "value": 10000.0,
+                "expression": null
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 2,
+              "version": 1
+            },
+            "name": "SensorResolution",
+            "data": {
+              "UVec2": {
+                "x": {
+                  "value": 1920,
+                  "expression": null
+                },
+                "y": {
+                  "value": 1080,
+                  "expression": null
+                }
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 2,
+              "version": 1
+            },
+            "name": "EnableDepthOfField",
+            "data": {
+              "Bool": false
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 2,
+              "version": 1
+            },
+            "name": "Latlong",
+            "data": {
+              "Bool": false
             }
           },
           "version": 1
@@ -1787,73 +1836,73 @@
                 "x_axis": {
                   "x": {
                     "value": 1.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "y": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "z": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "w": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   }
                 },
                 "y_axis": {
                   "x": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "y": {
                     "value": 1.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "z": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "w": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   }
                 },
                 "z_axis": {
                   "x": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "y": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "z": {
                     "value": 1.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "w": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   }
                 },
                 "w_axis": {
                   "x": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "y": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "z": {
-                    "value": -3.0,
-                    "expression": "-3"
+                    "value": 4.0,
+                    "expression": "4"
                   },
                   "w": {
                     "value": 1.0,
-                    "expression": ""
+                    "expression": null
                   }
                 }
               }
@@ -1873,73 +1922,73 @@
                 "x_axis": {
                   "x": {
                     "value": 1.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "y": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "z": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "w": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   }
                 },
                 "y_axis": {
                   "x": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "y": {
                     "value": 1.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "z": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "w": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   }
                 },
                 "z_axis": {
                   "x": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "y": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "z": {
                     "value": 1.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "w": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   }
                 },
                 "w_axis": {
                   "x": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "y": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "z": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "w": {
                     "value": 1.0,
-                    "expression": ""
+                    "expression": null
                   }
                 }
               }
@@ -1979,12 +2028,12 @@
               "idx": 3,
               "version": 1
             },
-            "name": "Scene2",
+            "name": "Scene",
             "data": {
               "SceneGraphId": "None"
             }
           },
-          "version": 3
+          "version": 1
         },
         {
           "value": {
@@ -1997,7 +2046,7 @@
               "SceneGraphId": "None"
             }
           },
-          "version": 3
+          "version": 1
         },
         {
           "value": {
@@ -2005,7 +2054,7 @@
               "idx": 4,
               "version": 1
             },
-            "name": "SceneRoot",
+            "name": "Child",
             "data": {
               "SceneGraphId": "None"
             }
@@ -2018,9 +2067,17 @@
               "idx": 4,
               "version": 1
             },
-            "name": "MaxRaySteps",
+            "name": "LightType",
             "data": {
-              "UInt": 1000
+              "Enum": {
+                "variant": "AmbientOcclusion",
+                "variants": [
+                  "Directional",
+                  "Point",
+                  "Ambient",
+                  "AmbientOcclusion"
+                ]
+              }
             }
           },
           "version": 1
@@ -2031,9 +2088,22 @@
               "idx": 4,
               "version": 1
             },
-            "name": "MaxBounces",
+            "name": "Direction",
             "data": {
-              "UInt": 1
+              "Vec3": {
+                "x": {
+                  "value": 0.0,
+                  "expression": null
+                },
+                "y": {
+                  "value": -1.0,
+                  "expression": null
+                },
+                "z": {
+                  "value": 0.0,
+                  "expression": null
+                }
+              }
             }
           },
           "version": 1
@@ -2042,13 +2112,286 @@
           "value": {
             "node_id": {
               "idx": 4,
+              "version": 1
+            },
+            "name": "Position",
+            "data": {
+              "Vec3": {
+                "x": {
+                  "value": 0.0,
+                  "expression": null
+                },
+                "y": {
+                  "value": 1.0,
+                  "expression": null
+                },
+                "z": {
+                  "value": 0.0,
+                  "expression": null
+                }
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 4,
+              "version": 1
+            },
+            "name": "Iterations",
+            "data": {
+              "UInt": {
+                "value": 1,
+                "expression": null
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 4,
+              "version": 1
+            },
+            "name": "Intensity",
+            "data": {
+              "Float": {
+                "value": 1.0,
+                "expression": null
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 4,
+              "version": 1
+            },
+            "name": "Falloff",
+            "data": {
+              "UInt": {
+                "value": 2,
+                "expression": null
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 4,
+              "version": 1
+            },
+            "name": "Colour",
+            "data": {
+              "Vec3": {
+                "x": {
+                  "value": 1.0,
+                  "expression": null
+                },
+                "y": {
+                  "value": 1.0,
+                  "expression": null
+                },
+                "z": {
+                  "value": 1.0,
+                  "expression": null
+                }
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 4,
+              "version": 1
+            },
+            "name": "ShadowHardness",
+            "data": {
+              "Float": {
+                "value": 1.0,
+                "expression": null
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 4,
+              "version": 1
+            },
+            "name": "SoftenShadows",
+            "data": {
+              "Bool": false
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 4,
+              "version": 1
+            },
+            "name": "Axis",
+            "data": {
+              "Mat4": {
+                "x_axis": {
+                  "x": {
+                    "value": 1.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 0.0,
+                    "expression": null
+                  }
+                },
+                "y_axis": {
+                  "x": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 1.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 0.0,
+                    "expression": null
+                  }
+                },
+                "z_axis": {
+                  "x": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 1.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 0.0,
+                    "expression": null
+                  }
+                },
+                "w_axis": {
+                  "x": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 1.0,
+                    "expression": null
+                  }
+                }
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 3,
+              "version": 1
+            },
+            "name": "Scene2",
+            "data": {
+              "SceneGraphId": "None"
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 5,
+              "version": 1
+            },
+            "name": "SceneRoot",
+            "data": {
+              "SceneGraphId": "None"
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 5,
+              "version": 1
+            },
+            "name": "MaxRaySteps",
+            "data": {
+              "UInt": {
+                "value": 1000,
+                "expression": null
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 5,
+              "version": 1
+            },
+            "name": "MaxBounces",
+            "data": {
+              "UInt": {
+                "value": 1,
+                "expression": null
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 5,
               "version": 1
             },
             "name": "HitTolerance",
             "data": {
               "Float": {
                 "value": 0.0001,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -2057,14 +2400,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 4,
+              "idx": 5,
               "version": 1
             },
             "name": "ShadowBias",
             "data": {
               "Float": {
                 "value": 1.0,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -2073,14 +2416,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 4,
+              "idx": 5,
               "version": 1
             },
             "name": "MaxBrightness",
             "data": {
               "Float": {
                 "value": 1000000000.0,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -2089,12 +2432,15 @@
         {
           "value": {
             "node_id": {
-              "idx": 4,
+              "idx": 5,
               "version": 1
             },
             "name": "Seed",
             "data": {
-              "UInt": 42
+              "UInt": {
+                "value": 42,
+                "expression": null
+              }
             }
           },
           "version": 1
@@ -2102,7 +2448,7 @@
         {
           "value": {
             "node_id": {
-              "idx": 4,
+              "idx": 5,
               "version": 1
             },
             "name": "DynamicLevelOfDetail",
@@ -2115,12 +2461,15 @@
         {
           "value": {
             "node_id": {
-              "idx": 4,
+              "idx": 5,
               "version": 1
             },
             "name": "EquiangularSamples",
             "data": {
-              "UInt": 0
+              "UInt": {
+                "value": 0,
+                "expression": null
+              }
             }
           },
           "version": 1
@@ -2128,7 +2477,7 @@
         {
           "value": {
             "node_id": {
-              "idx": 4,
+              "idx": 5,
               "version": 1
             },
             "name": "LightSampling",
@@ -2141,12 +2490,15 @@
         {
           "value": {
             "node_id": {
-              "idx": 4,
+              "idx": 5,
               "version": 1
             },
             "name": "MaxLightSamplingBounces",
             "data": {
-              "UInt": 1
+              "UInt": {
+                "value": 1,
+                "expression": null
+              }
             }
           },
           "version": 1
@@ -2154,7 +2506,7 @@
         {
           "value": {
             "node_id": {
-              "idx": 4,
+              "idx": 5,
               "version": 1
             },
             "name": "SampleAtmosphere",
@@ -2167,14 +2519,14 @@
         {
           "value": {
             "node_id": {
-              "idx": 4,
+              "idx": 5,
               "version": 1
             },
             "name": "LightSamplingBias",
             "data": {
               "Float": {
                 "value": 0.0,
-                "expression": ""
+                "expression": null
               }
             }
           },
@@ -2183,7 +2535,7 @@
         {
           "value": {
             "node_id": {
-              "idx": 4,
+              "idx": 5,
               "version": 1
             },
             "name": "SecondarySampling",
@@ -2196,7 +2548,7 @@
         {
           "value": {
             "node_id": {
-              "idx": 4,
+              "idx": 5,
               "version": 1
             },
             "name": "OutputAOV",
@@ -2220,230 +2572,6 @@
         {
           "value": {
             "node_id": {
-              "idx": 5,
-              "version": 1
-            },
-            "name": "FocalLength",
-            "data": {
-              "Float": {
-                "value": 50.0,
-                "expression": ""
-              }
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 5,
-              "version": 1
-            },
-            "name": "FocalDistance",
-            "data": {
-              "Float": {
-                "value": 2.0,
-                "expression": ""
-              }
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 5,
-              "version": 1
-            },
-            "name": "FStop",
-            "data": {
-              "Float": {
-                "value": 16.0,
-                "expression": ""
-              }
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 5,
-              "version": 1
-            },
-            "name": "HorizontalAperture",
-            "data": {
-              "Float": {
-                "value": 24.576,
-                "expression": ""
-              }
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 5,
-              "version": 1
-            },
-            "name": "NearPlane",
-            "data": {
-              "Float": {
-                "value": 0.1,
-                "expression": ""
-              }
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 5,
-              "version": 1
-            },
-            "name": "FarPlane",
-            "data": {
-              "Float": {
-                "value": 10000.0,
-                "expression": ""
-              }
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 5,
-              "version": 1
-            },
-            "name": "SensorResolution",
-            "data": {
-              "UVec2": [
-                1920,
-                1080
-              ]
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 5,
-              "version": 1
-            },
-            "name": "EnableDepthOfField",
-            "data": {
-              "Bool": false
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 5,
-              "version": 1
-            },
-            "name": "Latlong",
-            "data": {
-              "Bool": false
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 5,
-              "version": 1
-            },
-            "name": "Axis",
-            "data": {
-              "Mat4": {
-                "x_axis": {
-                  "x": {
-                    "value": 1.0,
-                    "expression": ""
-                  },
-                  "y": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "z": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "w": {
-                    "value": 0.0,
-                    "expression": ""
-                  }
-                },
-                "y_axis": {
-                  "x": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "y": {
-                    "value": 1.0,
-                    "expression": ""
-                  },
-                  "z": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "w": {
-                    "value": 0.0,
-                    "expression": ""
-                  }
-                },
-                "z_axis": {
-                  "x": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "y": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "z": {
-                    "value": 1.0,
-                    "expression": ""
-                  },
-                  "w": {
-                    "value": 0.0,
-                    "expression": ""
-                  }
-                },
-                "w_axis": {
-                  "x": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "y": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "z": {
-                    "value": 0.0,
-                    "expression": "0"
-                  },
-                  "w": {
-                    "value": 1.0,
-                    "expression": ""
-                  }
-                }
-              }
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
               "idx": 6,
               "version": 1
             },
@@ -2453,73 +2581,73 @@
                 "x_axis": {
                   "x": {
                     "value": 1.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "y": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "z": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "w": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   }
                 },
                 "y_axis": {
                   "x": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "y": {
                     "value": 1.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "z": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "w": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   }
                 },
                 "z_axis": {
                   "x": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "y": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "z": {
                     "value": 1.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "w": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   }
                 },
                 "w_axis": {
                   "x": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "y": {
                     "value": 0.0,
-                    "expression": ""
+                    "expression": null
                   },
                   "z": {
                     "value": 0.0,
-                    "expression": "0"
+                    "expression": null
                   },
                   "w": {
                     "value": 1.0,
-                    "expression": ""
+                    "expression": null
                   }
                 }
               }
@@ -2538,15 +2666,15 @@
               "Vec3": {
                 "x": {
                   "value": 0.0,
-                  "expression": ""
+                  "expression": null
                 },
                 "y": {
                   "value": 0.0,
-                  "expression": ""
+                  "expression": null
                 },
                 "z": {
-                  "value": 0.0,
-                  "expression": "0"
+                  "value": 4.0,
+                  "expression": "4"
                 }
               }
             }
@@ -2564,15 +2692,15 @@
               "Vec3": {
                 "x": {
                   "value": 0.0,
-                  "expression": ""
+                  "expression": null
                 },
                 "y": {
-                  "value": 0.0,
-                  "expression": ""
+                  "value": 10.0,
+                  "expression": "10"
                 },
                 "z": {
                   "value": 0.0,
-                  "expression": ""
+                  "expression": null
                 }
               }
             }
@@ -2588,318 +2716,8 @@
             "name": "UniformScale",
             "data": {
               "Float": {
-                "value": 1.0,
-                "expression": ""
-              }
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": null,
-          "version": 2
-        },
-        {
-          "value": null,
-          "version": 2
-        },
-        {
-          "value": null,
-          "version": 2
-        },
-        {
-          "value": null,
-          "version": 2
-        },
-        {
-          "value": null,
-          "version": 2
-        },
-        {
-          "value": null,
-          "version": 2
-        },
-        {
-          "value": null,
-          "version": 2
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 3,
-              "version": 1
-            },
-            "name": "Scene",
-            "data": {
-              "SceneGraphId": "None"
-            }
-          },
-          "version": 3
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 8,
-              "version": 1
-            },
-            "name": "Child",
-            "data": {
-              "SceneGraphId": "None"
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 8,
-              "version": 1
-            },
-            "name": "LightType",
-            "data": {
-              "Enum": {
-                "variant": "AmbientOcclusion",
-                "variants": [
-                  "Directional",
-                  "Point",
-                  "Ambient",
-                  "AmbientOcclusion"
-                ]
-              }
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 8,
-              "version": 1
-            },
-            "name": "Direction",
-            "data": {
-              "Vec3": {
-                "x": {
-                  "value": 0.0,
-                  "expression": ""
-                },
-                "y": {
-                  "value": -1.0,
-                  "expression": ""
-                },
-                "z": {
-                  "value": 0.0,
-                  "expression": ""
-                }
-              }
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 8,
-              "version": 1
-            },
-            "name": "Position",
-            "data": {
-              "Vec3": {
-                "x": {
-                  "value": 0.0,
-                  "expression": ""
-                },
-                "y": {
-                  "value": 1.0,
-                  "expression": ""
-                },
-                "z": {
-                  "value": 0.0,
-                  "expression": ""
-                }
-              }
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 8,
-              "version": 1
-            },
-            "name": "Iterations",
-            "data": {
-              "UInt": 1
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 8,
-              "version": 1
-            },
-            "name": "Intensity",
-            "data": {
-              "Float": {
-                "value": 1.0,
-                "expression": ""
-              }
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 8,
-              "version": 1
-            },
-            "name": "Falloff",
-            "data": {
-              "UInt": 2
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 8,
-              "version": 1
-            },
-            "name": "Colour",
-            "data": {
-              "Vec3": {
-                "x": {
-                  "value": 1.0,
-                  "expression": ""
-                },
-                "y": {
-                  "value": 1.0,
-                  "expression": ""
-                },
-                "z": {
-                  "value": 1.0,
-                  "expression": ""
-                }
-              }
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 8,
-              "version": 1
-            },
-            "name": "ShadowHardness",
-            "data": {
-              "Float": {
-                "value": 1.0,
-                "expression": ""
-              }
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 8,
-              "version": 1
-            },
-            "name": "SoftenShadows",
-            "data": {
-              "Bool": false
-            }
-          },
-          "version": 1
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 8,
-              "version": 1
-            },
-            "name": "Axis",
-            "data": {
-              "Mat4": {
-                "x_axis": {
-                  "x": {
-                    "value": 1.0,
-                    "expression": ""
-                  },
-                  "y": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "z": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "w": {
-                    "value": 0.0,
-                    "expression": ""
-                  }
-                },
-                "y_axis": {
-                  "x": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "y": {
-                    "value": 1.0,
-                    "expression": ""
-                  },
-                  "z": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "w": {
-                    "value": 0.0,
-                    "expression": ""
-                  }
-                },
-                "z_axis": {
-                  "x": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "y": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "z": {
-                    "value": 1.0,
-                    "expression": ""
-                  },
-                  "w": {
-                    "value": 0.0,
-                    "expression": ""
-                  }
-                },
-                "w_axis": {
-                  "x": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "y": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "z": {
-                    "value": 0.0,
-                    "expression": ""
-                  },
-                  "w": {
-                    "value": 1.0,
-                    "expression": ""
-                  }
-                }
+                "value": 1.6122999,
+                "expression": null
               }
             }
           },
@@ -2917,8 +2735,10 @@
               "idx": 1,
               "version": 1
             },
-            "name": "Axis",
-            "data": "Mat4"
+            "name": "Id",
+            "data": {
+              "SceneGraphId": "Primitive"
+            }
           },
           "version": 1
         },
@@ -2930,7 +2750,7 @@
             },
             "name": "Id",
             "data": {
-              "SceneGraphId": "Primitive"
+              "SceneGraphId": "Camera"
             }
           },
           "version": 1
@@ -2954,9 +2774,9 @@
               "idx": 4,
               "version": 1
             },
-            "name": "Render",
+            "name": "Id",
             "data": {
-              "SceneGraphId": "TextureEvaluator"
+              "SceneGraphId": "Light"
             }
           },
           "version": 1
@@ -2967,9 +2787,9 @@
               "idx": 5,
               "version": 1
             },
-            "name": "Id",
+            "name": "Render",
             "data": {
-              "SceneGraphId": "Camera"
+              "SceneGraphId": "TextureEvaluator"
             }
           },
           "version": 1
@@ -2984,67 +2804,50 @@
             "data": "Mat4"
           },
           "version": 1
-        },
-        {
-          "value": null,
-          "version": 2
-        },
-        {
-          "value": {
-            "node_id": {
-              "idx": 8,
-              "version": 1
-            },
-            "name": "Id",
-            "data": {
-              "SceneGraphId": "Light"
-            }
-          },
-          "version": 1
         }
       ],
       "edges": {
         "parents": {
-          "{\"idx\":54,\"version\":3}": {
-            "idx": 8,
-            "version": 1
-          },
-          "{\"idx\":55,\"version\":1}": {
+          "{\"idx\":73,\"version\":1}": {
             "idx": 3,
             "version": 1
           },
-          "{\"idx\":91,\"version\":3}": {
+          "{\"idx\":59,\"version\":1}": {
+            "idx": 1,
+            "version": 1
+          },
+          "{\"idx\":57,\"version\":1}": {
             "idx": 2,
             "version": 1
           },
-          "{\"idx\":51,\"version\":1}": {
-            "idx": 5,
+          "{\"idx\":60,\"version\":1}": {
+            "idx": 4,
             "version": 1
           }
         },
         "children": {
-          "{\"idx\":8,\"version\":1}": [
+          "{\"idx\":4,\"version\":1}": [
             {
-              "idx": 54,
-              "version": 3
-            }
-          ],
-          "{\"idx\":3,\"version\":1}": [
-            {
-              "idx": 55,
-              "version": 1
-            }
-          ],
-          "{\"idx\":5,\"version\":1}": [
-            {
-              "idx": 51,
+              "idx": 60,
               "version": 1
             }
           ],
           "{\"idx\":2,\"version\":1}": [
             {
-              "idx": 91,
-              "version": 3
+              "idx": 57,
+              "version": 1
+            }
+          ],
+          "{\"idx\":1,\"version\":1}": [
+            {
+              "idx": 59,
+              "version": 1
+            }
+          ],
+          "{\"idx\":3,\"version\":1}": [
+            {
+              "idx": 73,
+              "version": 1
             }
           ]
         }
@@ -3071,7 +2874,7 @@
         "active_view": 1,
         "views": {
           "1": {
-            "idx": 4,
+            "idx": 5,
             "version": 1
           }
         },
@@ -3079,8 +2882,8 @@
           "label": "Viewport1v1",
           "shape": {
             "center": [
-              139.95868,
-              -287.9486
+              54.453125,
+              -250.99219
             ],
             "size": [
               100.0,
@@ -3101,7 +2904,7 @@
       "value": {
         "open_properties": [
           {
-            "idx": 8,
+            "idx": 1,
             "version": 1
           },
           {
@@ -3109,15 +2912,7 @@
             "version": 1
           },
           {
-            "idx": 1,
-            "version": 1
-          },
-          {
             "idx": 6,
-            "version": 1
-          },
-          {
-            "idx": 5,
             "version": 1
           }
         ]

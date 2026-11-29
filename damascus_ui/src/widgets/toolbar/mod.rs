@@ -222,12 +222,14 @@ impl Widget<ToolbarMessage> for Toolbar {
         style: &'a Style,
     ) -> iced::Element<'a, ToolbarMessage> {
         iced::widget::row(Menus::iter().map(|menu_option| {
-            style.dropdown_menu(
-                menu_option.menu_options(),
-                menu_option.variant(),
-                None,
-                |option| -> ToolbarMessage { ToolbarMessage::from_str(&option).into() },
-            )
+            style
+                .dropdown_menu(
+                    menu_option.menu_options(),
+                    menu_option.variant(),
+                    None,
+                    |option| -> ToolbarMessage { ToolbarMessage::from_str(&option).into() },
+                )
+                .into()
         }))
         .spacing(3)
         .into()

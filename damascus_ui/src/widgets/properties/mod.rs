@@ -17,7 +17,7 @@ use num_traits::{AsPrimitive, Bounded, FromPrimitive, Num, NumAssignOps};
 use slotmap::SlotMap;
 
 use damascus::{
-    Enumerator,
+    Enum, Enumerator,
     data_types::{
         ExpressionData, Float, Integer, Mat3, Mat3f, Mat4, Mat4f, UnsignedInteger, Vec2, Vec3, Vec4,
     },
@@ -25,7 +25,7 @@ use damascus::{
         inputs::{InputId, input::Input, input_data::InputData},
         nodes::NodeId,
     },
-    naming_convensions::label_from_pascal,
+    naming_conventions::label_from_pascal,
 };
 
 use crate::app::Context;
@@ -121,6 +121,27 @@ impl Properties {
         } else {
             Self::default_label()
         }
+    }
+
+    pub fn enum_widget<'a>(
+        style: &'a Style,
+        input_id: InputId,
+        label: String,
+        tooltip: String,
+        value: &Enum,
+    ) -> iced::Element<'a, PropertiesMessage> {
+        let new_value = value.clone();
+        style.pick_list(
+            label,
+            value,
+            move |variant| {
+                PropertiesMessage::InputDataChanged(
+                    input_id,
+                    InputData::Enum(new_value.clone().with_variant(variant)),
+                )
+            },
+            tooltip,
+        )
     }
 
     pub fn bool_widget<'a>(
@@ -472,9 +493,7 @@ impl Properties {
             InputData::Vec4(ref value) => Self::vec4_widget(style, input_id, label, tooltip, value),
             InputData::Mat3(ref value) => Self::mat3_widget(style, input_id, label, tooltip, value),
             InputData::Mat4(ref value) => Self::mat4_widget(style, input_id, label, tooltip, value),
-            // InputData::Enum(value) => {
-            //     Self::enum_widget(style, label, &value)
-            // }
+            InputData::Enum(ref value) => Self::enum_widget(style, input_id, label, tooltip, value),
             InputData::Filepath(ref value) => {
                 Self::filepath_widget(style, input_id, label, tooltip, value)
             }

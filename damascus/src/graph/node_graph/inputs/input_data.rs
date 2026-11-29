@@ -10,14 +10,14 @@ use std::{
     ops::{Range, RangeInclusive},
 };
 
-use glam::{BVec3, Mat3, UVec2, UVec3, Vec2, Vec3};
+use glam::{BVec3, Mat3, UVec2, UVec3, Vec2};
 use indoc::indoc;
 use macro_rules_attribute::derive;
 
 use crate::{
     Enum, EnumTraits, Enumerator,
     camera::CameraId,
-    data_types::{ExpressionData, Float, Mat4f, Vec4f},
+    data_types::{ExpressionData, Float, Mat4f, Vec3f, Vec4f},
     geometry::primitives::PrimitiveId,
     graph::{
         node_graph::{
@@ -44,7 +44,7 @@ pub enum InputData {
     UVec3(UVec3),
     Float(Float),
     Vec2(Vec2),
-    Vec3(Vec3),
+    Vec3(Vec3f),
     Vec4(Vec4f),
     Mat3(Mat3),
     Mat4(Mat4f),
@@ -101,9 +101,9 @@ impl From<Vec2> for InputData {
     }
 }
 
-impl From<Vec3> for InputData {
-    fn from(value: Vec3) -> Self {
-        Self::Vec3(value)
+impl From<glam::Vec3> for InputData {
+    fn from(value: glam::Vec3) -> Self {
+        Self::vec3(value)
     }
 }
 
@@ -153,6 +153,10 @@ impl InputData {
 
     pub fn float(value: f32) -> Self {
         Self::Float(Float::new(value))
+    }
+
+    pub fn vec3(value: glam::Vec3) -> Self {
+        Self::Vec3(value.into())
     }
 
     pub fn vec4(value: glam::Vec4) -> Self {
@@ -283,12 +287,12 @@ impl InputData {
         }
     }
 
-    pub fn try_to_vec3(self) -> NodeResult<Vec3> {
+    pub fn try_to_vec3(self) -> NodeResult<glam::Vec3> {
         match self {
-            InputData::Vec3(value) => Ok(value),
+            InputData::Vec3(value) => Ok(value.into()),
             _ => Err(NodeErrors::InputDowncastError {
                 data: self,
-                conversion_to: type_name::<Vec3>().to_string(),
+                conversion_to: type_name::<glam::Vec3>().to_string(),
             }),
         }
     }
@@ -522,9 +526,9 @@ mod tests {
             })
         );
         assert_eq!(
-            InputData::Vec3(Vec3::ONE).try_to_enum::<InputData>(),
+            InputData::vec3(glam::Vec3::ONE).try_to_enum::<InputData>(),
             Err(NodeErrors::InputDowncastError {
-                data: InputData::Vec3(Vec3::ONE),
+                data: InputData::vec3(glam::Vec3::ONE),
                 conversion_to: "damascus::graph::node_graph::inputs::input_data::InputData"
                     .to_string(),
             })

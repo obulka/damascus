@@ -546,8 +546,7 @@ impl Widget<ViewportMessage> for Viewport {
             "f/4",
             0.0..=64.0,
             ..,
-            current_gain,
-            self.viewport_primitive.gain.expression(),
+            &self.viewport_primitive.gain,
             style.float_input_step(),
             move |expression| -> ViewportMessage {
                 ViewportMessage::GainChanged(Float::new(current_gain).with_expression(expression))
@@ -561,8 +560,7 @@ impl Widget<ViewportMessage> for Viewport {
             "γ",
             0.01..=64.0,
             0.01..,
-            current_gamma,
-            self.viewport_primitive.gamma.expression(),
+            &self.viewport_primitive.gamma,
             style.float_input_step(),
             move |expression| -> ViewportMessage {
                 ViewportMessage::GammaChanged(Float::new(current_gamma).with_expression(expression))

@@ -10,7 +10,7 @@ use super::ExpressionData;
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct Float {
     value: f32,
-    expression: String,
+    expression: Option<String>,
 }
 
 impl Default for Float {
@@ -141,7 +141,7 @@ impl ExpressionData<f32> for Float {
     fn new(value: f32) -> Self {
         Self {
             value,
-            expression: String::new(),
+            expression: None,
         }
     }
 
@@ -157,12 +157,19 @@ impl ExpressionData<f32> for Float {
         self.value = new_value;
     }
 
+    fn has_expression(&self) -> bool {
+        self.expression.is_some()
+    }
+
     fn expression(&self) -> &str {
-        &self.expression
+        match self.expression {
+            Some(ref expression) => expression,
+            None => "",
+        }
     }
 
     fn set_expression(&mut self, new_expression: String) {
-        self.expression = new_expression;
+        self.expression = Some(new_expression);
         self.reevaluate();
     }
 }

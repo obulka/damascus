@@ -53,13 +53,13 @@ impl NodeInputData for MaterialInputData {
     fn default_data(&self) -> InputData {
         let default_material = Material::default();
         match self {
-            Self::DiffuseColour => InputData::Vec3(default_material.diffuse_colour),
+            Self::DiffuseColour => InputData::vec3(default_material.diffuse_colour),
             Self::DiffuseColourTexture => InputData::SceneGraphId(SceneGraphId::None),
             Self::SpecularProbability => InputData::float(default_material.specular_probability),
             Self::SpecularProbabilityTexture => InputData::SceneGraphId(SceneGraphId::None),
             Self::SpecularRoughness => InputData::float(default_material.specular_roughness),
             Self::SpecularRoughnessTexture => InputData::SceneGraphId(SceneGraphId::None),
-            Self::SpecularColour => InputData::Vec3(default_material.specular_colour),
+            Self::SpecularColour => InputData::vec3(default_material.specular_colour),
             Self::SpecularColourTexture => InputData::SceneGraphId(SceneGraphId::None),
             Self::TransmissiveProbability => {
                 InputData::float(default_material.transmissive_probability)
@@ -72,17 +72,17 @@ impl NodeInputData for MaterialInputData {
             Self::ExtinctionCoefficient => {
                 InputData::float(default_material.extinction_coefficient)
             }
-            Self::TransmissiveColour => InputData::Vec3(default_material.transmissive_colour),
+            Self::TransmissiveColour => InputData::vec3(default_material.transmissive_colour),
             Self::TransmissiveColourTexture => InputData::SceneGraphId(SceneGraphId::None),
             Self::EmissiveIntensity => InputData::float(default_material.emissive_intensity),
-            Self::EmissiveColour => InputData::Vec3(default_material.emissive_colour),
+            Self::EmissiveColour => InputData::vec3(default_material.emissive_colour),
             Self::EmissiveColourTexture => InputData::SceneGraphId(SceneGraphId::None),
             Self::RefractiveIndex => InputData::float(default_material.refractive_index),
             Self::RefractiveIndexTexture => InputData::SceneGraphId(SceneGraphId::None),
             Self::ScatteringCoefficient => {
                 InputData::float(default_material.scattering_coefficient)
             }
-            Self::ScatteringColour => InputData::Vec3(default_material.scattering_colour),
+            Self::ScatteringColour => InputData::vec3(default_material.scattering_colour),
             Self::ScatteringColourTexture => InputData::SceneGraphId(SceneGraphId::None),
         }
     }

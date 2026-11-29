@@ -237,8 +237,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             StyleEditorFields::TextSize.variant_label(),
             6.0..=36.0,
             ..,
-            style.text_size(),
-            style.text_size.expression(),
+            &style.text_size,
             style.float_input_step(),
             move |expression| -> StyleEditorMessage {
                 StyleEditorData::TextSize(
@@ -256,8 +255,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             StyleEditorFields::Scale.variant_label(),
             0.25..=5.0,
             ..,
-            style.scale(),
-            style.scale.expression(),
+            &style.scale,
             style.float_input_step(),
             move |expression| -> StyleEditorMessage {
                 StyleEditorData::Scale(Float::new(style.scale()).with_expression(expression).into())
@@ -271,8 +269,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             StyleEditorFields::BorderWidth.variant_label(),
             0.0..=10.0,
             ..,
-            style.border_width(),
-            style.border_width.expression(),
+            &style.border_width,
             style.float_input_step(),
             move |expression| -> StyleEditorMessage {
                 StyleEditorData::BorderWidth(
@@ -290,8 +287,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             StyleEditorFields::Spacing.variant_label(),
             0.0..=10.0,
             ..,
-            style.spacing(),
-            style.spacing.expression(),
+            &style.spacing,
             style.float_input_step(),
             move |expression| -> StyleEditorMessage {
                 StyleEditorData::Spacing(
@@ -309,8 +305,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             StyleEditorFields::Padding.variant_label(),
             0.0..=10.0,
             ..,
-            style.padding(),
-            style.padding.expression(),
+            &style.padding,
             style.float_input_step(),
             move |expression| -> StyleEditorMessage {
                 StyleEditorData::Padding(
@@ -324,24 +319,23 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             "The padding around UI elements",
             1,
         );
-        let icon_size = style.slider(
-            StyleEditorFields::IconSize.variant_label(),
-            4..=36,
-            ..,
-            style.icon_size,
-            "",
-            1,
-            |_value| -> StyleEditorMessage { StyleEditorMessage::None },
-            |value| -> StyleEditorMessage { StyleEditorData::IconSize(value.into()).into() },
-            "The size of icon buttons",
-            1,
-        );
+        // let icon_size = style.slider(
+        //     StyleEditorFields::IconSize.variant_label(),
+        //     4..=36,
+        //     ..,
+        //     style.icon_size,
+        //     "",
+        //     1,
+        //     |_value| -> StyleEditorMessage { StyleEditorMessage::None },
+        //     |value| -> StyleEditorMessage { StyleEditorData::IconSize(value.into()).into() },
+        //     "The size of icon buttons",
+        //     1,
+        // );
         let leeway = style.slider(
             StyleEditorFields::Leeway.variant_label(),
             1.0..=100.0,
             ..,
-            style.leeway(),
-            style.leeway.expression(),
+            &style.leeway,
             style.float_input_step(),
             move |expression| -> StyleEditorMessage {
                 StyleEditorData::Leeway(
@@ -359,8 +353,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             StyleEditorFields::ModalOpacity.variant_label(),
             0.0..=1.0,
             ..,
-            style.modal_opacity(),
-            style.modal_opacity.expression(),
+            &style.modal_opacity,
             style.float_input_step(),
             move |expression| -> StyleEditorMessage {
                 StyleEditorData::ModalOpacity(
@@ -378,8 +371,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             StyleEditorFields::ViewerZoomSensitivity.variant_label(),
             1e-3..=2.0,
             ..,
-            style.viewer_zoom_sensitivity(),
-            style.viewer_zoom_sensitivity.expression(),
+            &style.viewer_zoom_sensitivity,
             style.float_input_step(),
             move |expression| -> StyleEditorMessage {
                 StyleEditorData::ViewerZoomSensitivity(
@@ -399,8 +391,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             StyleEditorFields::FloatInputStep.variant_label(),
             1e-32..=1e-1,
             ..,
-            style.float_input_step(),
-            style.float_input_step.expression(),
+            &style.float_input_step,
             1e-32,
             move |expression| -> StyleEditorMessage {
                 StyleEditorData::FloatInputStep(
@@ -437,8 +428,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             StyleEditorFields::TextZoomCutoff.variant_label(),
             1.0..=10.,
             ..,
-            style.text_zoom_cutoff(),
-            style.text_zoom_cutoff.expression(),
+            &style.text_zoom_cutoff,
             style.float_input_step(),
             move |expression| -> StyleEditorMessage {
                 StyleEditorData::TextZoomCutoff(
@@ -456,8 +446,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             StyleEditorFields::ConnectionLineWidth.variant_label(),
             0.5..=10.,
             ..,
-            style.connection_line_width(),
-            style.connection_line_width.expression(),
+            &style.connection_line_width,
             style.float_input_step(),
             move |expression| -> StyleEditorMessage {
                 StyleEditorData::ConnectionLineWidth(
@@ -477,8 +466,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             StyleEditorFields::InactiveConnectionLineScale.variant_label(),
             0.1..=1.0,
             ..,
-            style.inactive_connection_line_scale(),
-            style.inactive_connection_line_scale.expression(),
+            &style.inactive_connection_line_scale,
             style.float_input_step(),
             move |expression| -> StyleEditorMessage {
                 StyleEditorData::InactiveConnectionLineScale(
@@ -498,8 +486,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             StyleEditorFields::NodeInputRadius.variant_label(),
             1.0..=10.0,
             ..,
-            style.node_input_radius(),
-            style.node_input_radius.expression(),
+            &style.node_input_radius,
             style.float_input_step(),
             move |expression| -> StyleEditorMessage {
                 StyleEditorData::NodeInputRadius(
@@ -517,8 +504,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             StyleEditorFields::NodeOutputRadius.variant_label(),
             1.0..=10.0,
             ..,
-            style.node_output_radius(),
-            style.node_output_radius.expression(),
+            &style.node_output_radius,
             style.float_input_step(),
             move |expression| -> StyleEditorMessage {
                 StyleEditorData::NodeOutputRadius(
@@ -538,8 +524,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             StyleEditorFields::NodeSelectedBorderWidth.variant_label(),
             1.0..=10.0,
             ..,
-            style.node_selected_border_width(),
-            style.node_selected_border_width.expression(),
+            &style.node_selected_border_width,
             style.float_input_step(),
             move |expression| -> StyleEditorMessage {
                 StyleEditorData::NodeSelectedBorderWidth(
@@ -560,8 +545,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             StyleEditorFields::SelectionBoxBorderWidth.variant_label(),
             0.0..=10.0,
             ..,
-            style.selection_box_border_width(),
-            style.selection_box_border_width.expression(),
+            &style.selection_box_border_width,
             style.float_input_step(),
             move |expression| -> StyleEditorMessage {
                 StyleEditorData::SelectionBoxBorderWidth(
@@ -581,8 +565,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             StyleEditorFields::SelectionBoxAlpha.variant_label(),
             0.0..=1.0,
             ..,
-            style.selection_box_alpha(),
-            style.selection_box_alpha.expression(),
+            &style.selection_box_alpha,
             style.float_input_step(),
             move |expression| -> StyleEditorMessage {
                 StyleEditorData::SelectionBoxAlpha(
@@ -606,7 +589,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
                 border_width,
                 spacing,
                 padding,
-                icon_size,
+                // icon_size,
                 leeway,
                 modal_opacity,
                 viewer_zoom_sensitivity,

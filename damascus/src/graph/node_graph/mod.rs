@@ -1505,7 +1505,7 @@ mod tests {
                 graph.set_input_data(
                     &primary_axis_id,
                     &AxisInputData::Translate,
-                    InputData::Vec3(primary_translation),
+                    InputData::vec3(primary_translation),
                 ),
                 Ok(primary_axis_translate_input_id),
             );
@@ -1513,7 +1513,7 @@ mod tests {
                 graph.set_input_data(
                     &secondary_axis_id,
                     &AxisInputData::Translate,
-                    InputData::Vec3(secondary_translation),
+                    InputData::vec3(secondary_translation),
                 ),
                 Ok(secondary_axis_translate_input_id),
             );
@@ -1522,7 +1522,7 @@ mod tests {
                 graph.set_input_data(
                     &primary_axis_id,
                     &AxisInputData::Rotate,
-                    InputData::Vec3(primary_rotation),
+                    InputData::vec3(primary_rotation),
                 ),
                 Ok(primary_axis_rotate_input_id),
             );
@@ -1530,7 +1530,7 @@ mod tests {
                 graph.set_input_data(
                     &secondary_axis_id,
                     &AxisInputData::Rotate,
-                    InputData::Vec3(secondary_rotation),
+                    InputData::vec3(secondary_rotation),
                 ),
                 Ok(secondary_axis_rotate_input_id),
             );
@@ -1701,7 +1701,7 @@ mod tests {
                 .set_input_data(
                     &secondary_camera_axis_id,
                     &AxisInputData::Translate,
-                    InputData::Vec3(Vec3::Z * 10.),
+                    InputData::vec3(Vec3::Z * 10.),
                 )
                 .is_ok(),
         );
@@ -1713,7 +1713,7 @@ mod tests {
                 .set_input_data(
                     &light_id,
                     &LightInputData::Colour,
-                    InputData::Vec3(Vec3::new(1., 0.1, 0.1)),
+                    InputData::vec3(Vec3::new(1., 0.1, 0.1)),
                 )
                 .is_ok(),
         );
@@ -1725,7 +1725,7 @@ mod tests {
                 .set_input_data(
                     &primitive_material_id,
                     &MaterialInputData::DiffuseColour,
-                    InputData::Vec3(Vec3::new(0.1, 0.1, 1.)),
+                    InputData::vec3(Vec3::new(0.1, 0.1, 1.)),
                 )
                 .is_ok(),
         );
@@ -1774,7 +1774,7 @@ mod tests {
                 .set_input_data(
                     &primitive1_axis_id,
                     &AxisInputData::Translate,
-                    InputData::Vec3(Vec3::X),
+                    InputData::vec3(Vec3::X),
                 )
                 .is_ok(),
         );
@@ -1784,7 +1784,7 @@ mod tests {
                 .set_input_data(
                     &primitive2_axis_id,
                     &AxisInputData::Translate,
-                    InputData::Vec3(-Vec3::new(1., 1., 0.)),
+                    InputData::vec3(-Vec3::new(1., 1., 0.)),
                 )
                 .is_ok(),
         );

@@ -34,8 +34,8 @@ impl NodeInputData for AxisInputData {
     fn default_data(&self) -> InputData {
         match self {
             Self::Axis => InputData::mat4(Mat4::IDENTITY),
-            Self::Translate => InputData::Vec3(Vec3::ZERO),
-            Self::Rotate => InputData::Vec3(Vec3::ZERO),
+            Self::Translate => InputData::vec3(Vec3::ZERO),
+            Self::Rotate => InputData::vec3(Vec3::ZERO),
             Self::UniformScale => InputData::float(1.),
         }
     }

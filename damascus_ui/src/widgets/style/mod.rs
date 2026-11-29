@@ -16,7 +16,7 @@ use num_traits::{AsPrimitive, Bounded, FromPrimitive, Num, NumAssignOps};
 
 use damascus::{
     Enumerator,
-    data_types::{ExpressionData, Float, Mat4, Vec4},
+    data_types::{ExpressionData, Float, Mat4, Vec3, Vec4},
 };
 
 use crate::{icons::Icons, widgets::menu};
@@ -522,8 +522,7 @@ impl Style {
 
     pub fn number_input<'a, T, Message>(
         &'a self,
-        value: T,
-        expression: &str,
+        value: &impl ExpressionData<T>,
         on_input: impl Fn(String) -> Message + 'a,
         fill_portion: u16,
     ) -> iced::widget::Tooltip<'a, Message>
@@ -544,14 +543,14 @@ impl Style {
         Message: Clone + Default + 'a,
         f64: AsPrimitive<T> + From<T> + 'a,
     {
-        let default_expression: String = format!("{:}", value);
+        let default_value: String = format!("{:}", value.value());
         self.tooltip(
             self.text_input(
-                "",
-                if expression.is_empty() {
-                    &default_expression
+                &default_value,
+                if value.has_expression() {
+                    value.expression()
                 } else {
-                    expression
+                    &default_value
                 },
                 on_input,
             )
@@ -565,11 +564,72 @@ impl Style {
                 let mut style: iced::widget::text_input::Style =
                     iced::widget::text_input::default(theme, status);
                 style.background = background_colour.into();
-                style.placeholder = style.value;
+                style.placeholder = palette.secondary.strong.color;
                 style
             }),
-            format!("={:.3}", value),
+            format!("={:.3}", value.value()),
         )
+    }
+
+    pub fn vec3<'a, T, Message>(
+        &'a self,
+        name: impl iced::widget::text::IntoFragment<'a>,
+        value: &impl Vec3<T>,
+        on_input: impl Fn(usize, String) -> Message + 'a + Clone,
+        tooltip: impl iced::widget::text::IntoFragment<'a>,
+        scale_portion: u16,
+    ) -> iced::Element<'a, Message>
+    where
+        T: Num
+            + NumAssignOps
+            + PartialOrd
+            + Display
+            + Debug
+            + FromStr
+            + Clone
+            + Bounded
+            + FromPrimitive
+            + From<u8>
+            + Copy
+            + 'static,
+        <T as FromStr>::Err: std::fmt::Debug,
+        Message: Clone + Default + 'a,
+        f64: AsPrimitive<T> + From<T> + 'a,
+    {
+        iced::widget::row![
+            self.tooltip_label(name, tooltip),
+            iced::widget::row![
+                self.number_input(
+                    value.x(),
+                    {
+                        let on_input_clone = on_input.clone();
+                        move |value| on_input_clone.clone()(0, value)
+                    },
+                    scale_portion,
+                ),
+                self.number_input(
+                    value.y(),
+                    {
+                        let on_input_clone = on_input.clone();
+                        move |value| on_input_clone.clone()(1, value)
+                    },
+                    scale_portion,
+                ),
+                self.number_input(
+                    value.z(),
+                    {
+                        let on_input_clone = on_input.clone();
+                        move |value| on_input_clone.clone()(2, value)
+                    },
+                    scale_portion,
+                ),
+            ]
+            .spacing(self.spacing())
+            .width(iced::Length::FillPortion(4)),
+        ]
+        .align_y(iced::Alignment::Center)
+        .spacing(self.spacing())
+        .into()
     }
 
     pub fn vec4<'a, T, Message>(
@@ -600,8 +660,7 @@ impl Style {
         iced::widget::row![
             self.tooltip_label(name, tooltip),
             self.number_input(
-                value.x().value(),
-                value.x().expression(),
+                value.x(),
                 {
                     let on_input_clone = on_input.clone();
                     move |value| on_input_clone.clone()(0, value)
@@ -609,8 +668,7 @@ impl Style {
                 scale_portion,
             ),
             self.number_input(
-                value.y().value(),
-                value.y().expression(),
+                value.y(),
                 {
                     let on_input_clone = on_input.clone();
                     move |value| on_input_clone.clone()(1, value)
@@ -618,8 +676,7 @@ impl Style {
                 scale_portion,
             ),
             self.number_input(
-                value.z().value(),
-                value.z().expression(),
+                value.z(),
                 {
                     let on_input_clone = on_input.clone();
                     move |value| on_input_clone.clone()(2, value)
@@ -627,8 +684,7 @@ impl Style {
                 scale_portion,
             ),
             self.number_input(
-                value.w().value(),
-                value.w().expression(),
+                value.w(),
                 {
                     let on_input_clone = on_input.clone();
                     move |value| on_input_clone.clone()(3, value)
@@ -722,8 +778,7 @@ impl Style {
         name: impl iced::widget::text::IntoFragment<'a>,
         suggested_range: RangeInclusive<T>,
         _limit_range: impl RangeBounds<T>,
-        value: T,
-        expression: &str,
+        value: &impl ExpressionData<T>,
         step: T,
         on_input: impl Fn(String) -> Message + 'a,
         on_change: impl Fn(T) -> Message + 'static,
@@ -749,8 +804,8 @@ impl Style {
     {
         iced::widget::row![
             self.tooltip_label(name, tooltip),
-            self.number_input(value, expression, on_input, scale_portion),
-            iced::widget::slider(suggested_range, value, on_change)
+            self.number_input(value, on_input, scale_portion),
+            iced::widget::slider(suggested_range, value.value(), on_change)
                 .step(step)
                 .width(iced::Length::FillPortion(3 * scale_portion))
                 .height(self.text_size() + 2. * self.padding()),

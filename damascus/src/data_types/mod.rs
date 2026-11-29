@@ -13,10 +13,12 @@ use num_traits::{AsPrimitive, FromPrimitive};
 
 mod float;
 mod mat4;
+mod vec3;
 mod vec4;
 
 pub use float::Float;
 pub use mat4::{Mat4, Mat4f};
+pub use vec3::{Vec3, Vec3f};
 pub use vec4::{Vec4, Vec4f};
 
 pub trait ExpressionData<T>:
@@ -44,10 +46,10 @@ where
 {
     fn new(value: T) -> Self;
 
-    fn evaluate(equation: &str) -> Option<T> {
-        if let Ok(expression) = equation.parse::<meval::Expr>()
-            // TODO && let Ok(function) = expression.bind("frame")
-            && let Ok(evaluation) = expression.eval()
+    fn evaluate(expression: &str) -> Option<T> {
+        if let Ok(equation) = expression.parse::<meval::Expr>()
+            // TODO && let Ok(function) = equation.bind("frame")
+            && let Ok(evaluation) = equation.eval()
         {
             Some(evaluation.as_())
         } else {
@@ -67,14 +69,6 @@ where
 
     fn value(&self) -> T;
     fn set_value(&mut self, new_value: T);
-
-    fn with_value(mut self, new_value: T) -> Self
-    where
-        Self: Sized,
-    {
-        self.set_value(new_value);
-        self
-    }
 
     fn has_expression(&self) -> bool {
         !self.expression().is_empty()

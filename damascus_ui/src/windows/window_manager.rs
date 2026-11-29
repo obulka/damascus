@@ -180,7 +180,6 @@ impl Widget<WindowManagerMessage> for WindowManager {
                             iced::window::Event::Moved(point) => {
                                 if let Some(window) = self.windows.get_mut(&id) {
                                     window.position = Some(point.to_glam());
-                                    println!("{:?}", window.position);
                                 }
                             }
                             iced::window::Event::Resized(size) => {

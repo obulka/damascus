@@ -16,7 +16,7 @@ use slotmap::SlotMap;
 
 use damascus::{
     Enumerator,
-    data_types::{ExpressionData, Float, Mat4, Mat4f},
+    data_types::{ExpressionData, Float, Mat4, Mat4f, Vec3, Vec3f, Vec4, Vec4f},
     graph::node_graph::{
         inputs::{InputId, input::Input, input_data::InputData},
         nodes::NodeId,
@@ -152,7 +152,8 @@ impl Properties {
         range: Option<Range<f64>>,
         value: &Float,
     ) -> iced::Element<'a, PropertiesMessage> {
-        let suggested_range: RangeInclusive<f64> = suggested_range.unwrap_or(0.0..=1.0);
+        let (suggested_range_start, suggested_range_end) =
+            suggested_range.unwrap_or(0.0..=1.0).into_inner();
 
         let on_change = move |new_value| -> PropertiesMessage {
             PropertiesMessage::InputDataChanged(input_id, InputData::float(new_value as f32))
@@ -168,11 +169,10 @@ impl Properties {
         if let Some(range) = range {
             style.slider(
                 label,
-                suggested_range,
-                range,
-                current_value as f64,
-                value.expression(),
-                style.float_input_step() as f64,
+                suggested_range_start as f32..=suggested_range_end as f32,
+                range.start as f32..range.end as f32,
+                value,
+                style.float_input_step(),
                 on_input,
                 on_change,
                 tooltip,
@@ -181,17 +181,44 @@ impl Properties {
         } else {
             style.slider(
                 label,
-                suggested_range,
+                suggested_range_start as f32..=suggested_range_end as f32,
                 ..,
-                current_value as f64,
-                value.expression(),
-                style.float_input_step() as f64,
+                value,
+                style.float_input_step(),
                 on_input,
                 on_change,
                 tooltip,
                 1,
             )
         }
+    }
+
+    pub fn vec3_widget<'a>(
+        style: &'a Style,
+        input_id: InputId,
+        label: String,
+        tooltip: String,
+        value: &Vec3f,
+    ) -> iced::Element<'a, PropertiesMessage> {
+        let on_input = move |index, expression| -> PropertiesMessage {
+            PropertiesMessage::InputDataChangedAtIndex(input_id, index, expression)
+        };
+
+        style.vec3(label, value, on_input, tooltip, 1)
+    }
+
+    pub fn vec4_widget<'a>(
+        style: &'a Style,
+        input_id: InputId,
+        label: String,
+        tooltip: String,
+        value: &Vec4f,
+    ) -> iced::Element<'a, PropertiesMessage> {
+        let on_input = move |index, expression| -> PropertiesMessage {
+            PropertiesMessage::InputDataChangedAtIndex(input_id, index, expression)
+        };
+
+        style.vec4(label, value, on_input, tooltip, 1)
     }
 
     pub fn mat4_widget<'a>(
@@ -245,15 +272,11 @@ impl Properties {
                 range,
                 value,
             ),
-            // InputData::Vec2(value) => {
-            //     Self::vec2_widget(style, label, &value)
+            // InputData::Vec2(ref value) => {
+            //     Self::vec2_widget(style, input_id, label, tooltip, value)
             // }
-            // InputData::Vec3(value) => {
-            //     Self::vec3_widget(style, label, &value)
-            // }
-            // InputData::Vec4(value) => {
-            //     Self::vec4_widget(style, label, &value)
-            // }
+            InputData::Vec3(ref value) => Self::vec3_widget(style, input_id, label, tooltip, value),
+            InputData::Vec4(ref value) => Self::vec4_widget(style, input_id, label, tooltip, value),
             // InputData::Mat3(value) => {
             //     Self::mat3_widget(style, label, &value)
             // }
@@ -419,6 +442,23 @@ impl Widget<PropertiesMessage> for Properties {
                 }
 
                 node_graph.graph[input_id].data = input_data;
+
+                iced::Task::none()
+            }
+            PropertiesMessage::InputDataChangedAtIndex(input_id, index, expression) => {
+                let Ok(mut node_graph) = self.node_graph_context.lock() else {
+                    return iced::Task::none();
+                };
+
+                if !node_graph.graph.input_id_is_valid(input_id) {
+                    return iced::Task::none();
+                }
+
+                match node_graph.graph[input_id].data {
+                    InputData::Vec3(ref mut vector) => vector.set_expression(index, expression),
+                    InputData::Vec4(ref mut vector) => vector.set_expression(index, expression),
+                    _ => {}
+                }
 
                 iced::Task::none()
             }

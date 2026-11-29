@@ -17,7 +17,7 @@ use macro_rules_attribute::derive;
 use crate::{
     Enum, EnumTraits, Enumerator,
     camera::CameraId,
-    data_types::{ExpressionData, Float, Mat4f, Vec3f, Vec4f},
+    data_types::{ExpressionData, Float, Integer, Mat4f, UnsignedInteger, Vec3f, Vec4f},
     geometry::primitives::PrimitiveId,
     graph::{
         node_graph::{
@@ -38,8 +38,8 @@ pub enum InputData {
     None,
     Bool(bool),
     BVec3(BVec3),
-    Int(i32),
-    UInt(u32),
+    Int(Integer),
+    UInt(UnsignedInteger),
     UVec2(UVec2),
     UVec3(UVec3),
     Float(Float),
@@ -67,13 +67,13 @@ impl From<BVec3> for InputData {
 
 impl From<i32> for InputData {
     fn from(value: i32) -> Self {
-        Self::Int(value)
+        Self::integer(value)
     }
 }
 
 impl From<u32> for InputData {
     fn from(value: u32) -> Self {
-        Self::UInt(value)
+        Self::unsigned_integer(value)
     }
 }
 
@@ -151,6 +151,14 @@ impl InputData {
         }
     }
 
+    pub fn integer(value: i32) -> Self {
+        Self::Int(Integer::new(value))
+    }
+
+    pub fn unsigned_integer(value: u32) -> Self {
+        Self::UInt(UnsignedInteger::new(value))
+    }
+
     pub fn float(value: f32) -> Self {
         Self::Float(Float::new(value))
     }
@@ -209,7 +217,7 @@ impl InputData {
 
     pub fn try_to_int(self) -> NodeResult<i32> {
         match self {
-            InputData::Int(value) => Ok(value),
+            InputData::Int(value) => Ok(value.deref()),
             _ => Err(NodeErrors::InputDowncastError {
                 data: self,
                 conversion_to: type_name::<i32>().to_string(),
@@ -219,7 +227,7 @@ impl InputData {
 
     pub fn try_to_uint(self) -> NodeResult<u32> {
         match self {
-            InputData::UInt(value) => Ok(value),
+            InputData::UInt(value) => Ok(value.deref()),
             _ => Err(NodeErrors::InputDowncastError {
                 data: self,
                 conversion_to: type_name::<u32>().to_string(),

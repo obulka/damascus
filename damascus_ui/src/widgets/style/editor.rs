@@ -10,7 +10,7 @@ use strum::Display;
 
 use damascus::{
     Enumerator,
-    data_types::{ExpressionData, Float},
+    data_types::{ExpressionData, Float, UnsignedInteger},
 };
 
 use crate::{
@@ -91,7 +91,7 @@ pub enum StyleEditorData {
     Theme(Theme),
     Spacing(Float),
     Padding(Float),
-    IconSize(u32),
+    IconSize(UnsignedInteger),
     Leeway(Float),
     ModalOpacity(Float),
     FloatInputStep(Float),
@@ -319,18 +319,17 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             "The padding around UI elements",
             1,
         );
-        // let icon_size = style.slider(
-        //     StyleEditorFields::IconSize.variant_label(),
-        //     4..=36,
-        //     ..,
-        //     style.icon_size,
-        //     "",
-        //     1,
-        //     |_value| -> StyleEditorMessage { StyleEditorMessage::None },
-        //     |value| -> StyleEditorMessage { StyleEditorData::IconSize(value.into()).into() },
-        //     "The size of icon buttons",
-        //     1,
-        // );
+        let icon_size = style.slider(
+            StyleEditorFields::IconSize.variant_label(),
+            4..=36,
+            ..,
+            &style.icon_size,
+            1,
+            |_value| -> StyleEditorMessage { StyleEditorMessage::None },
+            |value| -> StyleEditorMessage { StyleEditorData::IconSize(value.into()).into() },
+            "The size of icon buttons",
+            1,
+        );
         let leeway = style.slider(
             StyleEditorFields::Leeway.variant_label(),
             1.0..=100.0,
@@ -589,7 +588,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
                 border_width,
                 spacing,
                 padding,
-                // icon_size,
+                icon_size,
                 leeway,
                 modal_opacity,
                 viewer_zoom_sensitivity,

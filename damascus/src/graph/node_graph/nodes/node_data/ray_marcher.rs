@@ -50,19 +50,21 @@ impl NodeInputData for RayMarcherInputData {
         let default_ray_marcher = RayMarcherRenderData::default();
         match self {
             Self::SceneRoot => InputData::SceneGraphId(SceneGraphId::None),
-            Self::MaxRaySteps => InputData::UInt(default_ray_marcher.max_ray_steps),
-            Self::MaxBounces => InputData::UInt(default_ray_marcher.max_bounces),
+            Self::MaxRaySteps => InputData::unsigned_integer(default_ray_marcher.max_ray_steps),
+            Self::MaxBounces => InputData::unsigned_integer(default_ray_marcher.max_bounces),
             Self::HitTolerance => InputData::float(default_ray_marcher.hit_tolerance),
             Self::ShadowBias => InputData::float(default_ray_marcher.shadow_bias),
             Self::MaxBrightness => InputData::float(default_ray_marcher.max_brightness),
-            Self::Seed => InputData::UInt(default_ray_marcher.seed),
+            Self::Seed => InputData::unsigned_integer(default_ray_marcher.seed),
             Self::DynamicLevelOfDetail => {
                 InputData::Bool(default_ray_marcher.dynamic_level_of_detail)
             }
-            Self::EquiangularSamples => InputData::UInt(default_ray_marcher.equiangular_samples),
+            Self::EquiangularSamples => {
+                InputData::unsigned_integer(default_ray_marcher.equiangular_samples)
+            }
             Self::LightSampling => InputData::Bool(default_ray_marcher.light_sampling),
             Self::MaxLightSamplingBounces => {
-                InputData::UInt(default_ray_marcher.max_light_sampling_bounces)
+                InputData::unsigned_integer(default_ray_marcher.max_light_sampling_bounces)
             }
             Self::SampleAtmosphere => InputData::Bool(default_ray_marcher.sample_atmosphere),
             Self::LightSamplingBias => InputData::float(default_ray_marcher.light_sampling_bias),

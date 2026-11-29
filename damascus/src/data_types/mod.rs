@@ -12,12 +12,16 @@ use meval;
 use num_traits::{AsPrimitive, FromPrimitive};
 
 mod float;
+mod integer;
 mod mat4;
+mod unsigned_integer;
 mod vec3;
 mod vec4;
 
 pub use float::Float;
+pub use integer::Integer;
 pub use mat4::{Mat4, Mat4f};
+pub use unsigned_integer::UnsignedInteger;
 pub use vec3::{Vec3, Vec3f};
 pub use vec4::{Vec4, Vec4f};
 

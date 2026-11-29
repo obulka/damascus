@@ -101,7 +101,7 @@ impl NodeInputData for PrimitiveInputData {
             Self::CapAngle => InputData::float(30.),
             Self::RadialExtent => InputData::float(0.5),
             Self::Power => InputData::float(8.),
-            Self::Iterations => InputData::UInt(10),
+            Self::Iterations => InputData::unsigned_integer(10),
             Self::MaxSquareRadius => InputData::float(4.),
             Self::Scale => InputData::float(-1.75),
             Self::MinSquareRadius => InputData::float(0.001),

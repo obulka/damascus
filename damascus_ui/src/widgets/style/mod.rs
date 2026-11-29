@@ -16,7 +16,7 @@ use num_traits::{AsPrimitive, Bounded, FromPrimitive, Num, NumAssignOps};
 
 use damascus::{
     Enumerator,
-    data_types::{ExpressionData, Float, Mat4, Vec3, Vec4},
+    data_types::{ExpressionData, Float, Mat4, UnsignedInteger, Vec3, Vec4},
 };
 
 use crate::{icons::Icons, widgets::menu};
@@ -34,7 +34,7 @@ pub struct Style {
     pub theme: Theme,
     pub spacing: Float,
     pub padding: Float,
-    pub icon_size: u32,
+    pub icon_size: UnsignedInteger,
     pub leeway: Float,
     pub modal_opacity: Float,
     pub float_input_step: Float,
@@ -59,7 +59,7 @@ impl Default for Style {
             theme: theme,
             spacing: 3.0.into(),
             padding: 3.0.into(),
-            icon_size: 14,
+            icon_size: 14.into(),
             leeway: 5.0.into(),
             modal_opacity: 0.69.into(),
             float_input_step: 1e-4.into(),
@@ -96,7 +96,7 @@ impl Style {
     }
 
     pub fn icon_size(&self) -> u32 {
-        self.icon_size //.value()
+        self.icon_size.value()
     }
 
     pub fn leeway(&self) -> f32 {

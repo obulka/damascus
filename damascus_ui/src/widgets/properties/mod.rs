@@ -16,7 +16,9 @@ use slotmap::SlotMap;
 
 use damascus::{
     Enumerator,
-    data_types::{ExpressionData, Float, Mat4, Mat4f, Vec3, Vec3f, Vec4, Vec4f},
+    data_types::{
+        ExpressionData, Float, Integer, Mat4, Mat4f, UnsignedInteger, Vec3, Vec3f, Vec4, Vec4f,
+    },
     graph::node_graph::{
         inputs::{InputId, input::Input, input_data::InputData},
         nodes::NodeId,
@@ -143,6 +145,109 @@ impl Properties {
         })
     }
 
+    pub fn int_widget<'a>(
+        style: &'a Style,
+        input_id: InputId,
+        label: String,
+        tooltip: String,
+        suggested_range: Option<RangeInclusive<f64>>,
+        range: Option<Range<f64>>,
+        value: &Integer,
+    ) -> iced::Element<'a, PropertiesMessage> {
+        let (suggested_range_start, suggested_range_end) =
+            suggested_range.unwrap_or(0.0..=100.0).into_inner();
+
+        let on_change = move |new_value| -> PropertiesMessage {
+            PropertiesMessage::InputDataChanged(input_id, InputData::integer(new_value as i32))
+        };
+        let current_value: i32 = value.value();
+        let on_input = move |expression| -> PropertiesMessage {
+            PropertiesMessage::InputDataChanged(
+                input_id,
+                InputData::Int(Integer::new(current_value).with_expression(expression)),
+            )
+        };
+
+        if let Some(range) = range {
+            style.slider(
+                label,
+                suggested_range_start as i32..=suggested_range_end as i32,
+                range.start as i32..range.end as i32,
+                value,
+                1,
+                on_input,
+                on_change,
+                tooltip,
+                1,
+            )
+        } else {
+            style.slider(
+                label,
+                suggested_range_start as i32..=suggested_range_end as i32,
+                ..,
+                value,
+                1,
+                on_input,
+                on_change,
+                tooltip,
+                1,
+            )
+        }
+    }
+
+    pub fn uint_widget<'a>(
+        style: &'a Style,
+        input_id: InputId,
+        label: String,
+        tooltip: String,
+        suggested_range: Option<RangeInclusive<f64>>,
+        range: Option<Range<f64>>,
+        value: &UnsignedInteger,
+    ) -> iced::Element<'a, PropertiesMessage> {
+        let (suggested_range_start, suggested_range_end) =
+            suggested_range.unwrap_or(0.0..=100.0).into_inner();
+
+        let on_change = move |new_value| -> PropertiesMessage {
+            PropertiesMessage::InputDataChanged(
+                input_id,
+                InputData::unsigned_integer(new_value as u32),
+            )
+        };
+        let current_value: u32 = value.value();
+        let on_input = move |expression| -> PropertiesMessage {
+            PropertiesMessage::InputDataChanged(
+                input_id,
+                InputData::UInt(UnsignedInteger::new(current_value).with_expression(expression)),
+            )
+        };
+
+        if let Some(range) = range {
+            style.slider(
+                label,
+                suggested_range_start as u32..=suggested_range_end as u32,
+                range.start as u32..range.end as u32,
+                value,
+                1,
+                on_input,
+                on_change,
+                tooltip,
+                1,
+            )
+        } else {
+            style.slider(
+                label,
+                suggested_range_start as u32..=suggested_range_end as u32,
+                ..,
+                value,
+                1,
+                on_input,
+                on_change,
+                tooltip,
+                1,
+            )
+        }
+    }
+
     pub fn float_widget<'a>(
         style: &'a Style,
         input_id: InputId,
@@ -251,12 +356,24 @@ impl Properties {
             // InputData::BVec3(value) => {
             //     Self::bvec3_widget(style, label, &value)
             // }
-            // InputData::Int(value) => {
-            //     Self::int_widget(style, label, &value)
-            // }
-            // InputData::UInt(value) => {
-            //     Self::uint_widget(style, label, &value)
-            // }
+            InputData::Int(ref value) => Self::int_widget(
+                style,
+                input_id,
+                label,
+                tooltip,
+                suggested_range,
+                range,
+                value,
+            ),
+            InputData::UInt(ref value) => Self::uint_widget(
+                style,
+                input_id,
+                label,
+                tooltip,
+                suggested_range,
+                range,
+                value,
+            ),
             // InputData::UVec2(value) => {
             //     Self::uvec2_widget(style, label, &value)
             // }

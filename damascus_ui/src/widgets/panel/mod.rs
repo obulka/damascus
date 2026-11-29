@@ -428,7 +428,7 @@ impl Widget<PanelMessage> for Panel {
                         .spacing(style.spacing.value())
                         .padding(style.padding.value())
                         .text_size(style.text_size.value())
-                        .minimum_height(style.icon_size as f32)
+                        .minimum_height(style.icon_size() as f32)
                         .close_size(style.text_size.value() * 0.69),
                 ]
                 .spacing(style.spacing.value()),

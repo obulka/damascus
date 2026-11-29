@@ -46,9 +46,11 @@ impl NodeInputData for LightInputData {
             Self::LightType => InputData::Enum(default_light.light_type.into()),
             Self::Direction => InputData::vec3(Vec3::NEG_Y),
             Self::Position => InputData::vec3(Vec3::Y),
-            Self::Iterations => InputData::UInt(default_light.dimensional_data.x as u32),
+            Self::Iterations => {
+                InputData::unsigned_integer(default_light.dimensional_data.x as u32)
+            }
             Self::Intensity => InputData::float(default_light.intensity),
-            Self::Falloff => InputData::UInt(default_light.falloff),
+            Self::Falloff => InputData::unsigned_integer(default_light.falloff),
             Self::Colour => InputData::vec3(default_light.colour),
             Self::ShadowHardness => InputData::float(default_light.shadow_hardness),
             Self::SoftenShadows => InputData::Bool(default_light.soften_shadows),

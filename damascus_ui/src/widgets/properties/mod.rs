@@ -6,18 +6,20 @@
 use std::{
     fmt,
     ops::{Range, RangeInclusive},
+    str::FromStr,
     sync::{Arc, Mutex},
 };
 
 use iced;
 use indexmap::IndexSet;
 use itertools::intersperse_with;
+use num_traits::{AsPrimitive, Bounded, FromPrimitive, Num, NumAssignOps};
 use slotmap::SlotMap;
 
 use damascus::{
     Enumerator,
     data_types::{
-        ExpressionData, Float, Integer, Mat4, Mat4f, UnsignedInteger, Vec3, Vec3f, Vec4, Vec4f,
+        ExpressionData, Float, Integer, Mat3, Mat3f, Mat4, Mat4f, UnsignedInteger, Vec2, Vec3, Vec4,
     },
     graph::node_graph::{
         inputs::{InputId, input::Input, input_data::InputData},
@@ -298,13 +300,59 @@ impl Properties {
         }
     }
 
-    pub fn vec3_widget<'a>(
+    pub fn vec2_widget<'a, T>(
         style: &'a Style,
         input_id: InputId,
         label: String,
         tooltip: String,
-        value: &Vec3f,
-    ) -> iced::Element<'a, PropertiesMessage> {
+        value: &impl Vec2<T>,
+    ) -> iced::Element<'a, PropertiesMessage>
+    where
+        T: Num
+            + NumAssignOps
+            + PartialOrd
+            + fmt::Display
+            + fmt::Debug
+            + FromStr
+            + Clone
+            + Bounded
+            + FromPrimitive
+            + From<u8>
+            + Copy
+            + 'static,
+        <T as FromStr>::Err: std::fmt::Debug,
+        f64: AsPrimitive<T> + From<T> + 'a,
+    {
+        let on_input = move |index, expression| -> PropertiesMessage {
+            PropertiesMessage::InputDataChangedAtIndex(input_id, index, expression)
+        };
+
+        style.vec2(label, value, on_input, tooltip, 1)
+    }
+
+    pub fn vec3_widget<'a, T>(
+        style: &'a Style,
+        input_id: InputId,
+        label: String,
+        tooltip: String,
+        value: &impl Vec3<T>,
+    ) -> iced::Element<'a, PropertiesMessage>
+    where
+        T: Num
+            + NumAssignOps
+            + PartialOrd
+            + fmt::Display
+            + fmt::Debug
+            + FromStr
+            + Clone
+            + Bounded
+            + FromPrimitive
+            + From<u8>
+            + Copy
+            + 'static,
+        <T as FromStr>::Err: std::fmt::Debug,
+        f64: AsPrimitive<T> + From<T> + 'a,
+    {
         let on_input = move |index, expression| -> PropertiesMessage {
             PropertiesMessage::InputDataChangedAtIndex(input_id, index, expression)
         };
@@ -312,18 +360,48 @@ impl Properties {
         style.vec3(label, value, on_input, tooltip, 1)
     }
 
-    pub fn vec4_widget<'a>(
+    pub fn vec4_widget<'a, T>(
         style: &'a Style,
         input_id: InputId,
         label: String,
         tooltip: String,
-        value: &Vec4f,
-    ) -> iced::Element<'a, PropertiesMessage> {
+        value: &impl Vec4<T>,
+    ) -> iced::Element<'a, PropertiesMessage>
+    where
+        T: Num
+            + NumAssignOps
+            + PartialOrd
+            + fmt::Display
+            + fmt::Debug
+            + FromStr
+            + Clone
+            + Bounded
+            + FromPrimitive
+            + From<u8>
+            + Copy
+            + 'static,
+        <T as FromStr>::Err: std::fmt::Debug,
+        f64: AsPrimitive<T> + From<T> + 'a,
+    {
         let on_input = move |index, expression| -> PropertiesMessage {
             PropertiesMessage::InputDataChangedAtIndex(input_id, index, expression)
         };
 
         style.vec4(label, value, on_input, tooltip, 1)
+    }
+
+    pub fn mat3_widget<'a>(
+        style: &'a Style,
+        input_id: InputId,
+        label: String,
+        tooltip: String,
+        value: &Mat3f,
+    ) -> iced::Element<'a, PropertiesMessage> {
+        let on_input = move |column, row, expression| -> PropertiesMessage {
+            PropertiesMessage::InputDataChangedAtPosition(input_id, column, row, expression)
+        };
+
+        style.mat3(label, value, on_input, tooltip)
     }
 
     pub fn mat4_widget<'a>(
@@ -374,12 +452,12 @@ impl Properties {
                 range,
                 value,
             ),
-            // InputData::UVec2(value) => {
-            //     Self::uvec2_widget(style, label, &value)
-            // }
-            // InputData::UVec3(value) => {
-            //     Self::uvec3_widget(style, label, &value)
-            // }
+            InputData::UVec2(ref value) => {
+                Self::vec2_widget(style, input_id, label, tooltip, value)
+            }
+            InputData::UVec3(ref value) => {
+                Self::vec3_widget(style, input_id, label, tooltip, value)
+            }
             InputData::Float(ref value) => Self::float_widget(
                 style,
                 input_id,
@@ -389,9 +467,7 @@ impl Properties {
                 range,
                 value,
             ),
-            // InputData::Vec2(ref value) => {
-            //     Self::vec2_widget(style, input_id, label, tooltip, value)
-            // }
+            InputData::Vec2(ref value) => Self::vec2_widget(style, input_id, label, tooltip, value),
             InputData::Vec3(ref value) => Self::vec3_widget(style, input_id, label, tooltip, value),
             InputData::Vec4(ref value) => Self::vec4_widget(style, input_id, label, tooltip, value),
             // InputData::Mat3(value) => {
@@ -572,6 +648,9 @@ impl Widget<PropertiesMessage> for Properties {
                 }
 
                 match node_graph.graph[input_id].data {
+                    InputData::Vec2(ref mut vector) => vector.set_expression(index, expression),
+                    InputData::UVec2(ref mut vector) => vector.set_expression(index, expression),
+                    InputData::UVec3(ref mut vector) => vector.set_expression(index, expression),
                     InputData::Vec3(ref mut vector) => vector.set_expression(index, expression),
                     InputData::Vec4(ref mut vector) => vector.set_expression(index, expression),
                     _ => {}
@@ -589,6 +668,9 @@ impl Widget<PropertiesMessage> for Properties {
                 }
 
                 match node_graph.graph[input_id].data {
+                    InputData::Mat3(ref mut matrix) => {
+                        matrix.set_expression(column, row, expression)
+                    }
                     InputData::Mat4(ref mut matrix) => {
                         matrix.set_expression(column, row, expression)
                     }

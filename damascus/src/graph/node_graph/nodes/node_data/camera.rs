@@ -46,7 +46,7 @@ impl NodeInputData for CameraInputData {
             Self::HorizontalAperture => InputData::float(default_camera.horizontal_aperture),
             Self::NearPlane => InputData::float(default_camera.near_plane),
             Self::FarPlane => InputData::float(default_camera.far_plane),
-            Self::SensorResolution => InputData::UVec2(default_camera.sensor_resolution),
+            Self::SensorResolution => InputData::uvec2(default_camera.sensor_resolution),
             Self::EnableDepthOfField => InputData::Bool(default_camera.enable_depth_of_field),
             Self::Latlong => InputData::Bool(default_camera.latlong),
             Self::Axis => InputData::mat4(default_camera.camera_to_world),

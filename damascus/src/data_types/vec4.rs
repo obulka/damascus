@@ -8,7 +8,7 @@ use std::fmt::Debug;
 use glam;
 use num_traits::{AsPrimitive, FromPrimitive};
 
-use super::{ExpressionData, Float};
+use super::{ExpressionData, Float, UnsignedInteger};
 
 pub trait Vec4<T>: Default
 where
@@ -117,6 +117,74 @@ impl Vec4<f32> for Vec4f {
     }
 
     fn w_mut(&mut self) -> &mut impl ExpressionData<f32> {
+        &mut self.w
+    }
+}
+
+#[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct Vec4u {
+    pub x: UnsignedInteger,
+    pub y: UnsignedInteger,
+    pub z: UnsignedInteger,
+    pub w: UnsignedInteger,
+}
+
+impl From<glam::UVec4> for Vec4u {
+    fn from(value: glam::UVec4) -> Self {
+        Self::new(value.x, value.y, value.z, value.w)
+    }
+}
+
+impl From<Vec4u> for glam::UVec4 {
+    fn from(value: Vec4u) -> Self {
+        glam::UVec4::new(
+            value.x.value(),
+            value.y.value(),
+            value.z.value(),
+            value.w.value(),
+        )
+    }
+}
+
+impl Vec4<u32> for Vec4u {
+    fn new(x: u32, y: u32, z: u32, w: u32) -> Self {
+        Self {
+            x: x.into(),
+            y: y.into(),
+            z: z.into(),
+            w: w.into(),
+        }
+    }
+
+    fn x(&self) -> &impl ExpressionData<u32> {
+        &self.x
+    }
+
+    fn y(&self) -> &impl ExpressionData<u32> {
+        &self.y
+    }
+
+    fn z(&self) -> &impl ExpressionData<u32> {
+        &self.z
+    }
+
+    fn w(&self) -> &impl ExpressionData<u32> {
+        &self.w
+    }
+
+    fn x_mut(&mut self) -> &mut impl ExpressionData<u32> {
+        &mut self.x
+    }
+
+    fn y_mut(&mut self) -> &mut impl ExpressionData<u32> {
+        &mut self.y
+    }
+
+    fn z_mut(&mut self) -> &mut impl ExpressionData<u32> {
+        &mut self.z
+    }
+
+    fn w_mut(&mut self) -> &mut impl ExpressionData<u32> {
         &mut self.w
     }
 }

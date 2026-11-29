@@ -1691,7 +1691,7 @@ mod tests {
                 .set_input_data(
                     &camera_id,
                     &CameraInputData::SensorResolution,
-                    InputData::UVec2(UVec2::new(2048u32, 1024u32)),
+                    InputData::uvec2(UVec2::new(2048u32, 1024u32)),
                 )
                 .is_ok(),
         );
@@ -1755,7 +1755,7 @@ mod tests {
                 .set_input_data(
                     &primitive_id,
                     &PrimitiveInputData::EnableOrbitTrapColour,
-                    InputData::Int(3),
+                    InputData::integer(3),
                 )
                 .is_err(),
         );

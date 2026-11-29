@@ -16,7 +16,7 @@ use num_traits::{AsPrimitive, Bounded, FromPrimitive, Num, NumAssignOps};
 
 use damascus::{
     Enumerator,
-    data_types::{ExpressionData, Float, Mat4, UnsignedInteger, Vec3, Vec4},
+    data_types::{ExpressionData, Float, Mat3, Mat4, UnsignedInteger, Vec2, Vec3, Vec4},
 };
 
 use crate::{icons::Icons, widgets::menu};
@@ -571,6 +571,59 @@ impl Style {
         )
     }
 
+    pub fn vec2<'a, T, Message>(
+        &'a self,
+        name: impl iced::widget::text::IntoFragment<'a>,
+        value: &impl Vec2<T>,
+        on_input: impl Fn(usize, String) -> Message + 'a + Clone,
+        tooltip: impl iced::widget::text::IntoFragment<'a>,
+        scale_portion: u16,
+    ) -> iced::Element<'a, Message>
+    where
+        T: Num
+            + NumAssignOps
+            + PartialOrd
+            + Display
+            + Debug
+            + FromStr
+            + Clone
+            + Bounded
+            + FromPrimitive
+            + From<u8>
+            + Copy
+            + 'static,
+        <T as FromStr>::Err: std::fmt::Debug,
+        Message: Clone + Default + 'a,
+        f64: AsPrimitive<T> + From<T> + 'a,
+    {
+        iced::widget::row![
+            self.tooltip_label(name, tooltip),
+            iced::widget::row![
+                self.number_input(
+                    value.x(),
+                    {
+                        let on_input_clone = on_input.clone();
+                        move |value| on_input_clone.clone()(0, value)
+                    },
+                    scale_portion,
+                ),
+                self.number_input(
+                    value.y(),
+                    {
+                        let on_input_clone = on_input.clone();
+                        move |value| on_input_clone.clone()(1, value)
+                    },
+                    scale_portion,
+                ),
+            ]
+            .spacing(self.spacing())
+            .width(iced::Length::FillPortion(4)),
+        ]
+        .align_y(iced::Alignment::Center)
+        .spacing(self.spacing())
+        .into()
+    }
+
     pub fn vec3<'a, T, Message>(
         &'a self,
         name: impl iced::widget::text::IntoFragment<'a>,
@@ -691,6 +744,72 @@ impl Style {
                 },
                 scale_portion,
             ),
+        ]
+        .align_y(iced::Alignment::Center)
+        .spacing(self.spacing())
+        .into()
+    }
+
+    pub fn mat3<'a, T, Message>(
+        &'a self,
+        name: impl iced::widget::text::IntoFragment<'a>,
+        value: &impl Mat3<T>,
+        on_input: impl Fn(usize, usize, String) -> Message + 'a + Clone,
+        tooltip: impl iced::widget::text::IntoFragment<'a>,
+    ) -> iced::Element<'a, Message>
+    where
+        T: Num
+            + NumAssignOps
+            + PartialOrd
+            + Display
+            + Debug
+            + FromStr
+            + Clone
+            + Bounded
+            + FromPrimitive
+            + From<u8>
+            + Copy
+            + 'static,
+        <T as FromStr>::Err: std::fmt::Debug,
+        Message: Clone + Default + 'a,
+        f64: AsPrimitive<T> + From<T> + 'a,
+    {
+        // TODO Transpose
+        iced::widget::row![
+            self.tooltip_label(name, tooltip),
+            iced::widget::column![
+                self.vec3(
+                    "x",
+                    value.x_axis(),
+                    {
+                        let on_input_clone = on_input.clone();
+                        move |row, value| on_input_clone(0, row, value)
+                    },
+                    "first column",
+                    5,
+                ),
+                self.vec3(
+                    "y",
+                    value.y_axis(),
+                    {
+                        let on_input_clone = on_input.clone();
+                        move |row, value| on_input_clone(1, row, value)
+                    },
+                    "second column",
+                    5,
+                ),
+                self.vec3(
+                    "z",
+                    value.z_axis(),
+                    {
+                        let on_input_clone = on_input.clone();
+                        move |row, value| on_input_clone(2, row, value)
+                    },
+                    "third column",
+                    5,
+                ),
+            ]
+            .width(iced::Length::FillPortion(4)),
         ]
         .align_y(iced::Alignment::Center)
         .spacing(self.spacing())

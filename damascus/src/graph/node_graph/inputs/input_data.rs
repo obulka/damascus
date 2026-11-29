@@ -10,14 +10,17 @@ use std::{
     ops::{Range, RangeInclusive},
 };
 
-use glam::{BVec3, Mat3, UVec2, UVec3, Vec2};
+use glam::BVec3;
 use indoc::indoc;
 use macro_rules_attribute::derive;
 
 use crate::{
     Enum, EnumTraits, Enumerator,
     camera::CameraId,
-    data_types::{ExpressionData, Float, Integer, Mat4f, UnsignedInteger, Vec3f, Vec4f},
+    data_types::{
+        ExpressionData, Float, Integer, Mat3f, Mat4f, UnsignedInteger, Vec2f, Vec2u, Vec3f, Vec3u,
+        Vec4f,
+    },
     geometry::primitives::PrimitiveId,
     graph::{
         node_graph::{
@@ -40,13 +43,13 @@ pub enum InputData {
     BVec3(BVec3),
     Int(Integer),
     UInt(UnsignedInteger),
-    UVec2(UVec2),
-    UVec3(UVec3),
+    UVec2(Vec2u),
+    UVec3(Vec3u),
     Float(Float),
-    Vec2(Vec2),
+    Vec2(Vec2f),
     Vec3(Vec3f),
     Vec4(Vec4f),
-    Mat3(Mat3),
+    Mat3(Mat3f),
     Mat4(Mat4f),
     Enum(Enum),
     Filepath(String),
@@ -77,15 +80,15 @@ impl From<u32> for InputData {
     }
 }
 
-impl From<UVec2> for InputData {
-    fn from(value: UVec2) -> Self {
-        Self::UVec2(value)
+impl From<glam::UVec2> for InputData {
+    fn from(value: glam::UVec2) -> Self {
+        Self::uvec2(value)
     }
 }
 
-impl From<UVec3> for InputData {
-    fn from(value: UVec3) -> Self {
-        Self::UVec3(value)
+impl From<glam::UVec3> for InputData {
+    fn from(value: glam::UVec3) -> Self {
+        Self::uvec3(value)
     }
 }
 
@@ -95,9 +98,9 @@ impl From<f32> for InputData {
     }
 }
 
-impl From<Vec2> for InputData {
-    fn from(value: Vec2) -> Self {
-        Self::Vec2(value)
+impl From<glam::Vec2> for InputData {
+    fn from(value: glam::Vec2) -> Self {
+        Self::vec2(value)
     }
 }
 
@@ -113,9 +116,9 @@ impl From<glam::Vec4> for InputData {
     }
 }
 
-impl From<Mat3> for InputData {
-    fn from(value: Mat3) -> Self {
-        Self::Mat3(value)
+impl From<glam::Mat3> for InputData {
+    fn from(value: glam::Mat3) -> Self {
+        Self::mat3(value)
     }
 }
 
@@ -163,12 +166,28 @@ impl InputData {
         Self::Float(Float::new(value))
     }
 
+    pub fn uvec2(value: glam::UVec2) -> Self {
+        Self::UVec2(value.into())
+    }
+
+    pub fn vec2(value: glam::Vec2) -> Self {
+        Self::Vec2(value.into())
+    }
+
+    pub fn uvec3(value: glam::UVec3) -> Self {
+        Self::UVec3(value.into())
+    }
+
     pub fn vec3(value: glam::Vec3) -> Self {
         Self::Vec3(value.into())
     }
 
     pub fn vec4(value: glam::Vec4) -> Self {
         Self::Vec4(value.into())
+    }
+
+    pub fn mat3(value: glam::Mat3) -> Self {
+        Self::Mat3(value.into())
     }
 
     pub fn mat4(value: glam::Mat4) -> Self {
@@ -235,22 +254,22 @@ impl InputData {
         }
     }
 
-    pub fn try_to_uvec2(self) -> NodeResult<UVec2> {
+    pub fn try_to_uvec2(self) -> NodeResult<glam::UVec2> {
         match self {
-            InputData::UVec2(value) => Ok(value),
+            InputData::UVec2(value) => Ok(value.into()),
             _ => Err(NodeErrors::InputDowncastError {
                 data: self,
-                conversion_to: type_name::<UVec2>().to_string(),
+                conversion_to: type_name::<glam::UVec2>().to_string(),
             }),
         }
     }
 
-    pub fn try_to_uvec3(self) -> NodeResult<UVec3> {
+    pub fn try_to_uvec3(self) -> NodeResult<glam::UVec3> {
         match self {
-            InputData::UVec3(value) => Ok(value),
+            InputData::UVec3(value) => Ok(value.into()),
             _ => Err(NodeErrors::InputDowncastError {
                 data: self,
-                conversion_to: type_name::<UVec3>().to_string(),
+                conversion_to: type_name::<glam::UVec3>().to_string(),
             }),
         }
     }
@@ -285,12 +304,12 @@ impl InputData {
         }
     }
 
-    pub fn try_to_vec2(self) -> NodeResult<Vec2> {
+    pub fn try_to_vec2(self) -> NodeResult<glam::Vec2> {
         match self {
-            InputData::Vec2(value) => Ok(value),
+            InputData::Vec2(value) => Ok(value.into()),
             _ => Err(NodeErrors::InputDowncastError {
                 data: self,
-                conversion_to: type_name::<Vec2>().to_string(),
+                conversion_to: type_name::<glam::Vec2>().to_string(),
             }),
         }
     }
@@ -315,12 +334,12 @@ impl InputData {
         }
     }
 
-    pub fn try_to_mat3(self) -> NodeResult<Mat3> {
+    pub fn try_to_mat3(self) -> NodeResult<glam::Mat3> {
         match self {
-            InputData::Mat3(value) => Ok(value),
+            InputData::Mat3(value) => Ok(value.into()),
             _ => Err(NodeErrors::InputDowncastError {
                 data: self,
-                conversion_to: type_name::<Mat3>().to_string(),
+                conversion_to: type_name::<glam::Mat3>().to_string(),
             }),
         }
     }

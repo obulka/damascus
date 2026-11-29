@@ -111,8 +111,8 @@ impl NodeInputData for PrimitiveInputData {
             }
             Self::EdgeRadius => InputData::float(default_primitive.edge_radius),
             Self::Repetition => InputData::Enum(default_primitive.repetition.into()),
-            Self::NegativeRepetitions => InputData::UVec3(default_primitive.negative_repetitions),
-            Self::PositiveRepetitions => InputData::UVec3(default_primitive.positive_repetitions),
+            Self::NegativeRepetitions => InputData::uvec3(default_primitive.negative_repetitions),
+            Self::PositiveRepetitions => InputData::uvec3(default_primitive.positive_repetitions),
             Self::Spacing => InputData::vec3(default_primitive.spacing),
             Self::BoundingVolume => InputData::Bool(default_primitive.bounding_volume),
             Self::BlendType => InputData::Enum(default_primitive.blend_type.into()),

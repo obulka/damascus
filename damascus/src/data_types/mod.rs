@@ -13,17 +13,21 @@ use num_traits::{AsPrimitive, FromPrimitive};
 
 mod float;
 mod integer;
+mod mat3;
 mod mat4;
 mod unsigned_integer;
+mod vec2;
 mod vec3;
 mod vec4;
 
 pub use float::Float;
 pub use integer::Integer;
+pub use mat3::{Mat3, Mat3f};
 pub use mat4::{Mat4, Mat4f};
 pub use unsigned_integer::UnsignedInteger;
-pub use vec3::{Vec3, Vec3f};
-pub use vec4::{Vec4, Vec4f};
+pub use vec2::{Vec2, Vec2f, Vec2u};
+pub use vec3::{Vec3, Vec3f, Vec3u};
+pub use vec4::{Vec4, Vec4f, Vec4u};
 
 pub trait ExpressionData<T>:
     Add

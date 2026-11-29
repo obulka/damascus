@@ -470,9 +470,7 @@ impl Properties {
             InputData::Vec2(ref value) => Self::vec2_widget(style, input_id, label, tooltip, value),
             InputData::Vec3(ref value) => Self::vec3_widget(style, input_id, label, tooltip, value),
             InputData::Vec4(ref value) => Self::vec4_widget(style, input_id, label, tooltip, value),
-            // InputData::Mat3(value) => {
-            //     Self::mat3_widget(style, label, &value)
-            // }
+            InputData::Mat3(ref value) => Self::mat3_widget(style, input_id, label, tooltip, value),
             InputData::Mat4(ref value) => Self::mat4_widget(style, input_id, label, tooltip, value),
             // InputData::Enum(value) => {
             //     Self::enum_widget(style, label, &value)

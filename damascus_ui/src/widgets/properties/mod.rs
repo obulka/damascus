@@ -10,6 +10,7 @@ use std::{
     sync::{Arc, Mutex},
 };
 
+use glam::BVec3;
 use iced;
 use indexmap::IndexSet;
 use itertools::intersperse_with;
@@ -153,6 +154,18 @@ impl Properties {
     ) -> iced::Element<'a, PropertiesMessage> {
         style.checkbox(label, tooltip, value, move |value| {
             PropertiesMessage::InputDataChanged(input_id, InputData::Bool(value))
+        })
+    }
+
+    pub fn bvec3_widget<'a>(
+        style: &'a Style,
+        input_id: InputId,
+        label: String,
+        tooltip: String,
+        value: &BVec3,
+    ) -> iced::Element<'a, PropertiesMessage> {
+        style.bvec3(label, tooltip, value, move |index, value| {
+            PropertiesMessage::InputDataChangedAtIndex(input_id, index, value.to_string())
         })
     }
 
@@ -452,9 +465,9 @@ impl Properties {
         let range: Option<Range<f64>> = input.input_range(&node_graph.graph);
         match input.data {
             InputData::Bool(value) => Self::bool_widget(style, input_id, label, tooltip, value),
-            // InputData::BVec3(value) => {
-            //     Self::bvec3_widget(style, label, &value)
-            // }
+            InputData::BVec3(ref value) => {
+                Self::bvec3_widget(style, input_id, label, tooltip, value)
+            }
             InputData::Int(ref value) => Self::int_widget(
                 style,
                 input_id,
@@ -667,6 +680,9 @@ impl Widget<PropertiesMessage> for Properties {
                 match node_graph.graph[input_id].data {
                     InputData::Vec2(ref mut vector) => vector.set_expression(index, expression),
                     InputData::UVec2(ref mut vector) => vector.set_expression(index, expression),
+                    InputData::BVec3(ref mut vector) => {
+                        vector.set(index, expression == true.to_string());
+                    }
                     InputData::UVec3(ref mut vector) => vector.set_expression(index, expression),
                     InputData::Vec3(ref mut vector) => vector.set_expression(index, expression),
                     InputData::Vec4(ref mut vector) => vector.set_expression(index, expression),

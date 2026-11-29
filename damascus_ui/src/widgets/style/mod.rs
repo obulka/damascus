@@ -10,6 +10,7 @@ use std::{
     str::FromStr,
 };
 
+use glam::BVec3;
 use iced;
 use macro_rules_attribute::derive;
 use num_traits::{AsPrimitive, Bounded, FromPrimitive, Num, NumAssignOps};
@@ -248,12 +249,56 @@ impl Style {
         on_toggle: impl Fn(bool) -> Message + 'a,
     ) -> iced::Element<'a, Message> {
         iced::widget::row![
-            self.tooltip_label(label, tooltip,),
+            self.tooltip_label(label, tooltip),
             iced::widget::checkbox(value)
                 .spacing(self.spacing())
                 .text_size(self.text_size())
                 .width(iced::Length::FillPortion(4))
                 .on_toggle(on_toggle),
+        ]
+        .align_y(iced::Alignment::Center)
+        .spacing(self.spacing())
+        .into()
+    }
+
+    pub fn bvec3<'a, Message: 'a>(
+        &'a self,
+        label: impl iced::widget::text::IntoFragment<'a>,
+        tooltip: impl iced::widget::text::IntoFragment<'a>,
+        value: &BVec3,
+        on_toggle: impl Fn(usize, bool) -> Message + Clone + 'a,
+    ) -> iced::Element<'a, Message> {
+        iced::widget::row![
+            self.tooltip_label(label, tooltip),
+            iced::widget::row![
+                self.text("x"),
+                iced::widget::checkbox(value.x)
+                    .spacing(self.spacing())
+                    .text_size(self.text_size())
+                    .on_toggle({
+                        let on_toggle = on_toggle.clone();
+                        move |value| -> Message { on_toggle(0, value) }
+                    }),
+                self.text("y"),
+                iced::widget::checkbox(value.y)
+                    .spacing(self.spacing())
+                    .text_size(self.text_size())
+                    .on_toggle({
+                        let on_toggle = on_toggle.clone();
+                        move |value| -> Message { on_toggle(1, value) }
+                    }),
+                self.text("z"),
+                iced::widget::checkbox(value.z)
+                    .spacing(self.spacing())
+                    .text_size(self.text_size())
+                    .on_toggle({
+                        let on_toggle = on_toggle.clone();
+                        move |value| -> Message { on_toggle(2, value) }
+                    }),
+            ]
+            .align_y(iced::Alignment::Center)
+            .spacing(self.spacing())
+            .width(iced::Length::FillPortion(4)),
         ]
         .align_y(iced::Alignment::Center)
         .spacing(self.spacing())
@@ -669,7 +714,7 @@ impl Style {
                     value.x(),
                     {
                         let on_input_clone = on_input.clone();
-                        move |value| on_input_clone.clone()(0, value)
+                        move |value| on_input_clone(0, value)
                     },
                     scale_portion,
                 ),
@@ -677,7 +722,7 @@ impl Style {
                     value.y(),
                     {
                         let on_input_clone = on_input.clone();
-                        move |value| on_input_clone.clone()(1, value)
+                        move |value| on_input_clone(1, value)
                     },
                     scale_portion,
                 ),
@@ -722,7 +767,7 @@ impl Style {
                     value.x(),
                     {
                         let on_input_clone = on_input.clone();
-                        move |value| on_input_clone.clone()(0, value)
+                        move |value| on_input_clone(0, value)
                     },
                     scale_portion,
                 ),
@@ -730,7 +775,7 @@ impl Style {
                     value.y(),
                     {
                         let on_input_clone = on_input.clone();
-                        move |value| on_input_clone.clone()(1, value)
+                        move |value| on_input_clone(1, value)
                     },
                     scale_portion,
                 ),
@@ -738,7 +783,7 @@ impl Style {
                     value.z(),
                     {
                         let on_input_clone = on_input.clone();
-                        move |value| on_input_clone.clone()(2, value)
+                        move |value| on_input_clone(2, value)
                     },
                     scale_portion,
                 ),
@@ -782,7 +827,7 @@ impl Style {
                 value.x(),
                 {
                     let on_input_clone = on_input.clone();
-                    move |value| on_input_clone.clone()(0, value)
+                    move |value| on_input_clone(0, value)
                 },
                 scale_portion,
             ),
@@ -790,7 +835,7 @@ impl Style {
                 value.y(),
                 {
                     let on_input_clone = on_input.clone();
-                    move |value| on_input_clone.clone()(1, value)
+                    move |value| on_input_clone(1, value)
                 },
                 scale_portion,
             ),
@@ -798,7 +843,7 @@ impl Style {
                 value.z(),
                 {
                     let on_input_clone = on_input.clone();
-                    move |value| on_input_clone.clone()(2, value)
+                    move |value| on_input_clone(2, value)
                 },
                 scale_portion,
             ),
@@ -806,7 +851,7 @@ impl Style {
                 value.w(),
                 {
                     let on_input_clone = on_input.clone();
-                    move |value| on_input_clone.clone()(3, value)
+                    move |value| on_input_clone(3, value)
                 },
                 scale_portion,
             ),

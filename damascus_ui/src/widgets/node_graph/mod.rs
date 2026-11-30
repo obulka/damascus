@@ -9,6 +9,7 @@ use std::{
 };
 
 use glam::Vec2;
+use indexmap::IndexSet;
 use slotmap::SparseSecondaryMap;
 
 use damascus::{
@@ -88,7 +89,6 @@ pub enum NodeGraphMessage {
     ViewNodeOutput(Option<ViewportId>, u32, Option<OutputId>),
     RemovedViewports(HashSet<ViewportId>),
     NewViewport(ViewportId),
-    OpenProperties(Option<PropertiesId>, NodeId),
     CloseNodeSearch,
     OpenNodeSearch,
     DoubleClick,
@@ -545,13 +545,13 @@ impl NodeGraph {
         false
     }
 
-    pub fn remove_selected(&self) -> iced::Task<NodeGraphMessage> {
-        let Ok(mut node_graph) = self.context.lock() else {
+    pub fn remove_selected(context: &mut Context) -> iced::Task<NodeGraphMessage> {
+        let Ok(mut node_graph) = context.node_graph.lock() else {
             return iced::Task::none();
         };
 
         let task: iced::Task<NodeGraphMessage> = if !node_graph.selected_viewports.is_empty()
-            && let Ok(mut viewports) = self.viewport_context.lock()
+            && let Ok(mut viewports) = context.viewports.lock()
         {
             let removed_viewports: HashSet<ViewportId> = node_graph.selected_viewports.clone();
             for viewport_id in removed_viewports.iter() {
@@ -567,12 +567,20 @@ impl NodeGraph {
         };
 
         if !node_graph.selected_nodes.is_empty() {
+            if let Ok(mut properties) = context.properties.lock() {
+                let nodes_to_remove: IndexSet<NodeId> =
+                    node_graph.selected_nodes.clone().into_iter().collect();
+                for properties_context in properties.values_mut() {
+                    properties_context.close_nodes(&nodes_to_remove);
+                }
+            }
+
             for node_id in node_graph.selected_nodes.clone().iter() {
                 node_graph.graph.remove_node(*node_id);
                 node_graph.context.remove(*node_id);
             }
 
-            if let Ok(mut viewports) = self.viewport_context.lock() {
+            if let Ok(mut viewports) = context.viewports.lock() {
                 for viewport in viewports.values_mut() {
                     viewport
                         .views
@@ -729,7 +737,7 @@ impl NodeGraph {
             iced::keyboard::Event::KeyPressed { key, .. } => match key {
                 iced::keyboard::Key::Named(key) => match key {
                     iced::keyboard::key::Named::Delete | iced::keyboard::key::Named::Backspace => {
-                        self.remove_selected()
+                        Self::remove_selected(context)
                     }
                     iced::keyboard::key::Named::Tab => {
                         iced::Task::done(if self.searching_for_node {
@@ -827,14 +835,14 @@ impl NodeGraph {
             return iced::Task::none();
         };
 
-        if let Some(node_id) = self.hovered_node(&mut node_graph) {
-            iced::Task::done(NodeGraphMessage::OpenProperties(
-                node_graph.active_properties,
-                node_id,
-            ))
-        } else {
-            iced::Task::none()
+        if let Some(node_id) = self.hovered_node(&mut node_graph)
+            && let Some(properties_id) = node_graph.active_properties
+            && let Ok(mut properties_context) = context.properties.lock()
+            && let Some(properties) = properties_context.get_mut(properties_id)
+        {
+            properties.open(node_id);
         }
+        iced::Task::none()
     }
 
     pub fn draw_selection_box(
@@ -1494,10 +1502,10 @@ impl Widget<NodeGraphMessage> for NodeGraph {
             self.viewport_context = Arc::clone(&context.viewports);
         }
 
-        self.requesting_redraw = true;
-
         self.pan_zoom.on_create(context);
         self.selection_box.on_create(context);
+
+        self.requesting_redraw = true;
     }
 
     fn update(

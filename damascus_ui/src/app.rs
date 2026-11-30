@@ -20,7 +20,7 @@ use crate::{
             pane::PaneMessage,
             tabs::{Tab, TabMessage},
         },
-        properties::{PropertiesContexts as Properties, PropertiesMessage},
+        properties::PropertiesContexts as Properties,
         style::{
             Style,
             editor::{StyleEditorFields, StyleEditorMessage},
@@ -290,41 +290,6 @@ impl Damascus {
                     } else {
                         iced::Task::none()
                     }
-                }
-                Message::WindowManager(WindowManagerMessage::Window(WindowMessage::Panel(
-                    _window_id,
-                    PanelMessage::Pane(
-                        _pane,
-                        PaneMessage::Tab(TabMessage::NodeGraph(NodeGraphMessage::OpenProperties(
-                            properties_id,
-                            node_id,
-                        ))),
-                    ),
-                ))) => {
-                    let mut tasks = Vec::<Message>::new();
-                    for (window_id, window) in self.window_manager.windows.iter_mut() {
-                        for (pane_id, pane) in window.panel.panes.panes.iter_mut() {
-                            for (_tab_index, tab) in pane.tabs.iter_mut().enumerate() {
-                                if let Tab::Properties(properties) = tab
-                                    && properties_id == *properties.id()
-                                {
-                                    tasks.push(Message::WindowManager(
-                                        WindowManagerMessage::Window(WindowMessage::Panel(
-                                            Some(*window_id),
-                                            PanelMessage::Pane(
-                                                *pane_id,
-                                                PaneMessage::Tab(TabMessage::Properties(
-                                                    PropertiesMessage::OpenNodeProperties(node_id),
-                                                )),
-                                            ),
-                                        )),
-                                    ))
-                                }
-                            }
-                        }
-                    }
-
-                    iced::Task::batch(tasks.into_iter().map(|message| iced::Task::done(message)))
                 }
                 Message::WindowManager(WindowManagerMessage::Window(WindowMessage::Panel(
                     _window_id,

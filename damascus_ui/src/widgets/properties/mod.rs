@@ -60,8 +60,12 @@ impl PropertiesContext {
         self.open_properties.insert(node_id);
     }
 
-    pub fn close(&mut self, node_id: NodeId) {
-        self.open_properties.shift_remove(&node_id);
+    pub fn close(&mut self, node_id: &NodeId) {
+        self.open_properties.shift_remove(node_id);
+    }
+
+    pub fn close_nodes(&mut self, node_ids: &IndexSet<NodeId>) {
+        self.open_properties = self.open_properties.difference(node_ids).copied().collect();
     }
 }
 
@@ -644,7 +648,7 @@ impl Widget<PropertiesMessage> for Properties {
 
                 iced::Task::none()
             }
-            PropertiesMessage::CloseNodeProperties(properties_id, node_id) => {
+            PropertiesMessage::CloseNodeProperties(properties_id, ref node_id) => {
                 if properties_id == self.properties_id
                     && let Some(id) = properties_id
                     && let Ok(mut properties) = context.properties.lock()

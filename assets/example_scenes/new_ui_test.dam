@@ -81,10 +81,10 @@
       {
         "position": null,
         "size": [
-          2625.0,
-          1191.0
+          3440.0,
+          1405.0
         ],
-        "title": "damascus",
+        "title": "damascus - /home/ob1/software/rust/damascus/assets/example_scenes/new_ui_test.dam*",
         "style": {
           "text_size": {
             "value": 14.0,
@@ -186,20 +186,20 @@
                               0.0
                             ],
                             "gain": {
-                              "value": 1.0,
+                              "value": 0.8857,
                               "expression": null
                             },
                             "gamma": {
-                              "value": 1.0,
+                              "value": 1.6628,
                               "expression": null
                             }
                           },
                           "pan_zoom": {
-                            "zoom": 2.2255363,
-                            "reciprocal_zoom": 0.44932988,
+                            "zoom": 2.2255147,
+                            "reciprocal_zoom": 0.44933426,
                             "pan": [
-                              -149.48254,
-                              40.177353
+                              -107.322235,
+                              18.048096
                             ]
                           }
                         }
@@ -214,11 +214,11 @@
                       {
                         "NodeGraph": {
                           "pan_zoom": {
-                            "zoom": 1.0,
-                            "reciprocal_zoom": 1.0,
+                            "zoom": 1.2214023,
+                            "reciprocal_zoom": 0.81873107,
                             "pan": [
-                              -12.058594,
-                              46.390625
+                              330.78186,
+                              -109.55934
                             ]
                           }
                         }
@@ -325,7 +325,7 @@
           "label": "RayMarcher5v1",
           "shape": {
             "center": [
-              -180.98047,
+              -180.22662,
               -175.08118
             ],
             "size": [
@@ -343,6 +343,38 @@
             "center": [
               -503.25,
               189.95007
+            ],
+            "size": [
+              100.0,
+              33.0
+            ]
+          }
+        },
+        "version": 1
+      },
+      {
+        "value": {
+          "label": "Axis7v1",
+          "shape": {
+            "center": [
+              -367.50378,
+              207.5164
+            ],
+            "size": [
+              100.0,
+              33.0
+            ]
+          }
+        },
+        "version": 1
+      },
+      {
+        "value": {
+          "label": "Axis8v1",
+          "shape": {
+            "center": [
+              -157.289,
+              194.99689
             ],
             "size": [
               100.0,
@@ -806,6 +838,66 @@
             "data": "Axis"
           },
           "version": 1
+        },
+        {
+          "value": {
+            "input_ids": [
+              {
+                "idx": 92,
+                "version": 1
+              },
+              {
+                "idx": 93,
+                "version": 1
+              },
+              {
+                "idx": 94,
+                "version": 1
+              },
+              {
+                "idx": 95,
+                "version": 1
+              }
+            ],
+            "output_ids": [
+              {
+                "idx": 7,
+                "version": 1
+              }
+            ],
+            "data": "Axis"
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "input_ids": [
+              {
+                "idx": 96,
+                "version": 1
+              },
+              {
+                "idx": 97,
+                "version": 1
+              },
+              {
+                "idx": 98,
+                "version": 1
+              },
+              {
+                "idx": 99,
+                "version": 1
+              }
+            ],
+            "output_ids": [
+              {
+                "idx": 8,
+                "version": 1
+              }
+            ],
+            "data": "Axis"
+          },
+          "version": 1
         }
       ],
       "inputs": [
@@ -1230,7 +1322,7 @@
             "name": "RadialExtent",
             "data": {
               "Float": {
-                "value": 0.5,
+                "value": 0.4272,
                 "expression": null
               }
             }
@@ -1246,7 +1338,7 @@
             "name": "Power",
             "data": {
               "Float": {
-                "value": 8.0,
+                "value": 6.5696,
                 "expression": null
               }
             }
@@ -1262,7 +1354,7 @@
             "name": "Iterations",
             "data": {
               "UInt": {
-                "value": 10,
+                "value": 30,
                 "expression": null
               }
             }
@@ -1278,7 +1370,7 @@
             "name": "MaxSquareRadius",
             "data": {
               "Float": {
-                "value": 4.0,
+                "value": 2.3504,
                 "expression": null
               }
             }
@@ -1294,7 +1386,7 @@
             "name": "Scale",
             "data": {
               "Float": {
-                "value": -1.75,
+                "value": -2.1536,
                 "expression": null
               }
             }
@@ -1310,7 +1402,7 @@
             "name": "MinSquareRadius",
             "data": {
               "Float": {
-                "value": 0.001,
+                "value": 0.0169,
                 "expression": null
               }
             }
@@ -1326,7 +1418,7 @@
             "name": "FoldingLimit",
             "data": {
               "Float": {
-                "value": 0.8,
+                "value": 0.6712,
                 "expression": null
               }
             }
@@ -2358,7 +2450,7 @@
             "name": "MaxRaySteps",
             "data": {
               "UInt": {
-                "value": 1000,
+                "value": 4283,
                 "expression": null
               }
             }
@@ -2391,7 +2483,7 @@
             "data": {
               "Float": {
                 "value": 0.0001,
-                "expression": null
+                "expression": "0.0001"
               }
             }
           },
@@ -2673,8 +2765,8 @@
                   "expression": null
                 },
                 "z": {
-                  "value": 4.0,
-                  "expression": "4"
+                  "value": 0.0,
+                  "expression": "0"
                 }
               }
             }
@@ -2695,8 +2787,8 @@
                   "expression": null
                 },
                 "y": {
-                  "value": 10.0,
-                  "expression": "10"
+                  "value": 0.0,
+                  "expression": "0"
                 },
                 "z": {
                   "value": 0.0,
@@ -2716,7 +2808,315 @@
             "name": "UniformScale",
             "data": {
               "Float": {
-                "value": 1.6122999,
+                "value": 1.0,
+                "expression": "1"
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 7,
+              "version": 1
+            },
+            "name": "Axis",
+            "data": {
+              "Mat4": {
+                "x_axis": {
+                  "x": {
+                    "value": 1.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 0.0,
+                    "expression": null
+                  }
+                },
+                "y_axis": {
+                  "x": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 1.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 0.0,
+                    "expression": null
+                  }
+                },
+                "z_axis": {
+                  "x": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 1.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 0.0,
+                    "expression": null
+                  }
+                },
+                "w_axis": {
+                  "x": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 1.0,
+                    "expression": null
+                  }
+                }
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 7,
+              "version": 1
+            },
+            "name": "Translate",
+            "data": {
+              "Vec3": {
+                "x": {
+                  "value": 0.0,
+                  "expression": null
+                },
+                "y": {
+                  "value": 0.0,
+                  "expression": null
+                },
+                "z": {
+                  "value": 0.0,
+                  "expression": null
+                }
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 7,
+              "version": 1
+            },
+            "name": "Rotate",
+            "data": {
+              "Vec3": {
+                "x": {
+                  "value": 0.0,
+                  "expression": null
+                },
+                "y": {
+                  "value": 50.0,
+                  "expression": "50"
+                },
+                "z": {
+                  "value": 0.0,
+                  "expression": null
+                }
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 7,
+              "version": 1
+            },
+            "name": "UniformScale",
+            "data": {
+              "Float": {
+                "value": 1.0,
+                "expression": null
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 8,
+              "version": 1
+            },
+            "name": "Axis",
+            "data": {
+              "Mat4": {
+                "x_axis": {
+                  "x": {
+                    "value": 1.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 0.0,
+                    "expression": null
+                  }
+                },
+                "y_axis": {
+                  "x": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 1.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 0.0,
+                    "expression": null
+                  }
+                },
+                "z_axis": {
+                  "x": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 1.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 0.0,
+                    "expression": null
+                  }
+                },
+                "w_axis": {
+                  "x": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 1.0,
+                    "expression": null
+                  }
+                }
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 8,
+              "version": 1
+            },
+            "name": "Translate",
+            "data": {
+              "Vec3": {
+                "x": {
+                  "value": 0.0,
+                  "expression": null
+                },
+                "y": {
+                  "value": 0.0,
+                  "expression": null
+                },
+                "z": {
+                  "value": 0.0,
+                  "expression": "0"
+                }
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 8,
+              "version": 1
+            },
+            "name": "Rotate",
+            "data": {
+              "Vec3": {
+                "x": {
+                  "value": 0.0,
+                  "expression": null
+                },
+                "y": {
+                  "value": 45.0,
+                  "expression": "45"
+                },
+                "z": {
+                  "value": 0.0,
+                  "expression": null
+                }
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 8,
+              "version": 1
+            },
+            "name": "UniformScale",
+            "data": {
+              "Float": {
+                "value": 2.0927,
                 "expression": null
               }
             }
@@ -2804,16 +3204,42 @@
             "data": "Mat4"
           },
           "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 7,
+              "version": 1
+            },
+            "name": "Axis",
+            "data": "Mat4"
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 8,
+              "version": 1
+            },
+            "name": "Axis",
+            "data": "Mat4"
+          },
+          "version": 1
         }
       ],
       "edges": {
         "parents": {
+          "{\"idx\":59,\"version\":1}": {
+            "idx": 1,
+            "version": 1
+          },
           "{\"idx\":73,\"version\":1}": {
             "idx": 3,
             "version": 1
           },
-          "{\"idx\":59,\"version\":1}": {
-            "idx": 1,
+          "{\"idx\":45,\"version\":1}": {
+            "idx": 8,
             "version": 1
           },
           "{\"idx\":57,\"version\":1}": {
@@ -2832,9 +3258,9 @@
               "version": 1
             }
           ],
-          "{\"idx\":2,\"version\":1}": [
+          "{\"idx\":8,\"version\":1}": [
             {
-              "idx": 57,
+              "idx": 45,
               "version": 1
             }
           ],
@@ -2847,6 +3273,12 @@
           "{\"idx\":3,\"version\":1}": [
             {
               "idx": 73,
+              "version": 1
+            }
+          ],
+          "{\"idx\":2,\"version\":1}": [
+            {
+              "idx": 57,
               "version": 1
             }
           ]
@@ -2904,7 +3336,11 @@
       "value": {
         "open_properties": [
           {
-            "idx": 1,
+            "idx": 6,
+            "version": 1
+          },
+          {
+            "idx": 7,
             "version": 1
           },
           {
@@ -2912,7 +3348,15 @@
             "version": 1
           },
           {
-            "idx": 6,
+            "idx": 1,
+            "version": 1
+          },
+          {
+            "idx": 8,
+            "version": 1
+          },
+          {
+            "idx": 5,
             "version": 1
           }
         ]

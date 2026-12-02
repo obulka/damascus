@@ -4,14 +4,26 @@
 // LICENSE file in the root directory of this source tree.
 
 use glam::Vec2;
+use slotmap::SparseSecondaryMap;
 
-use damascus::geometry::{ray::Ray2d, rectangle::Rectangle};
+use damascus::{
+    geometry::{ray::Ray2d, rectangle::Rectangle},
+    graph::node_graph::{
+        NodeGraph,
+        inputs::InputId,
+        nodes::node_data::{LightNode, NodeData},
+    },
+    lights::LightType,
+};
 
 use crate::{type_conversion::ToPath, widgets::pan_zoom::PanZoom};
+
+// use super::inputs::InputContext;
 
 #[derive(Clone, Debug, Default, serde::Serialize, serde::Deserialize)]
 #[serde(default)]
 pub struct NodeContext {
+    pub node_data: Option<NodeData>,
     pub label: String,
     pub shape: Rectangle,
 }
@@ -19,9 +31,66 @@ pub struct NodeContext {
 impl NodeContext {
     pub fn new(label: String) -> Self {
         Self {
+            node_data: None,
             label: label,
             shape: Rectangle::default().size(Vec2::new(100.0, 33.0)),
         }
+    }
+
+    pub fn input_disabled(&self, node_graph: &NodeGraph, input_id: InputId) -> bool {}
+
+    pub fn input_hidden(&self, node_graph: &NodeGraph, input_id: InputId) -> bool {
+        let node_id: NodeId = node_graph[input_id].node_id;
+
+        match node_graph[node_id].data {
+            Self::Light => match LightNode::Inputs::from_str(node_graph[input_id].name) {
+                Ok(variant) => match variant {
+                    LightNode::Inputs::Direction
+                    | LightNode::Inputs::Position
+                    | LightNode::Inputs::Iterations => {
+                        let Ok(input) = node_graph.node_input(LightNode::Inputs::LightType) else {
+                            return false;
+                        };
+
+                        let Ok(light_type) = input.data.try_to_enum::<LightType>() else {
+                            return false;
+                        };
+
+                        match light_type {
+                            LightType::Directional => match variant {
+                                LightNode::Inputs::Direction => false,
+                                LightNode::Inputs::Position | LightNode::Inputs::Iterations => true,
+                            },
+                            LightType::Point => match variant {
+                                LightNode::Inputs::Position => false,
+                                LightNode::Inputs::Direction | LightNode::Inputs::Iterations => {
+                                    true
+                                }
+                            },
+                            LightType::Ambient => true,
+                            LightType::AmbientOcclusion => match variant {
+                                LightNode::Inputs::Iterations => false,
+                                LightNode::Inputs::Direction | LightNode::Inputs::Position => true,
+                            },
+                        }
+                    }
+                    _ => false,
+                },
+                Err(_parse_error) => false,
+            },
+            // Self::Primitive => {
+
+            // }
+            // Self::RayMarcher => {
+
+            // }
+            _ => false,
+        }
+    }
+
+    pub fn node_data(mut self, node_data: NodeData) -> Self {
+        self.node_data = Some(node_data);
+        self
     }
 
     pub fn position(mut self, position: Vec2) -> Self {

@@ -10,7 +10,7 @@ use std::{
 
 use glam::Vec2;
 use indexmap::IndexSet;
-use slotmap::SparseSecondaryMap;
+use slotmap::SecondaryMap;
 
 use damascus::{
     geometry::{ray::Ray2d, rectangle::Rectangle},
@@ -44,14 +44,16 @@ use super::{
     selection_box::{SelectionBox, SelectionBoxMessage},
 };
 
-pub mod node;
-use node::NodeContext;
+// pub mod inputs;
+pub mod nodes;
+
+use nodes::NodeContext;
 
 // This is the data of which a single instance will be shared among widgets
 #[derive(Clone, Debug, Default, serde::Serialize, serde::Deserialize)]
 #[serde(default)]
 pub struct NodeGraphContext {
-    pub context: SparseSecondaryMap<NodeId, NodeContext>,
+    pub context: SecondaryMap<NodeId, NodeContext>,
     pub graph: Graph,
     pub selected_nodes: HashSet<NodeId>,
     pub selected_viewports: HashSet<ViewportId>,
@@ -1604,6 +1606,7 @@ impl Widget<NodeGraphMessage> for NodeGraph {
                 node_graph.context.insert(
                     node_id,
                     NodeContext::new(format!("{}{}", node_data, node_id))
+                        .node_data(node_data)
                         .position(self.pan_zoom.local_cursor_position()),
                 );
 

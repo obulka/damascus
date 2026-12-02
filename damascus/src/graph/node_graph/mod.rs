@@ -527,6 +527,17 @@ impl NodeGraph {
             .ok_or_else(|| NodeErrors::InputDoesNotExistError(node_input_data.name()))
     }
 
+    pub fn node_input<I: NodeInputData>(
+        &self,
+        node_id: &NodeId,
+        node_input_data: &I,
+    ) -> NodeResult<&Input> {
+        match self.node_input_id(node_id, node_input_data) {
+            Ok(input_id) => Ok(&self[input_id]),
+            Err(error) => Err(error),
+        }
+    }
+
     pub fn node_output_id<O: NodeOutputData>(
         &self,
         node_id: &NodeId,

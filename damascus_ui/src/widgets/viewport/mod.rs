@@ -27,7 +27,7 @@ use crate::app::Context;
 
 use super::{
     Style, Widget,
-    node_graph::{NodeGraphContext as NodeGraph, node::NodeContext},
+    node_graph::{NodeGraphContext as NodeGraph, nodes::NodeContext},
     pan_zoom::{PanZoom, PanZoomMessage},
     panel::tabs::Tabs,
 };

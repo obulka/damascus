@@ -113,6 +113,7 @@ impl EvaluableNode for GradeNode {
             Self::Inputs::Texture => {
                 *output_data == OutputData::SceneGraphId(SceneGraphIdType::TextureEvaluator)
             }
+            Self::Inputs::Transform => *output_data == OutputData::Mat4,
             _ => false,
         }
     }

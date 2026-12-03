@@ -31,7 +31,11 @@ use damascus::{
 
 use crate::app::Context;
 
-use super::{Style, Widget, node_graph::NodeGraphContext, panel::tabs::Tabs};
+use super::{
+    Style, Widget,
+    node_graph::{NodeGraphContext, inputs::InputContext, nodes::NodeContext},
+    panel::tabs::Tabs,
+};
 
 slotmap::new_key_type! { pub struct PropertiesId; }
 
@@ -459,15 +463,16 @@ impl Properties {
     pub fn widget_for_input<'a>(
         style: &'a Style,
         node_graph: &NodeGraphContext,
-        node_id: NodeId,
         input_id: InputId,
         input: &Input,
     ) -> iced::Element<'a, PropertiesMessage> {
+        if NodeContext::hidden(&node_graph.graph, input_id) {
+            return None::<iced::Element<'a, PropertiesMessage>>.into();
+        }
+
         let label: String = label_from_pascal(&input.name);
         let tooltip: String = input.input_help(&node_graph.graph);
-        let hidden: bool = node_graph.context[node_id].input_hidden(&node_graph.graph, input_id);
-        let disabled: bool =
-            node_graph.context[node_id].input_disabled(&node_graph.graph, input_id);
+        // let disabled: bool = NodeContext::disabled(&node_graph.graph, input_id);
         let suggested_range: Option<RangeInclusive<f64>> =
             input.input_suggested_range(&node_graph.graph);
         let range: Option<Range<f64>> = input.input_range(&node_graph.graph);
@@ -530,9 +535,7 @@ impl Properties {
         node_graph
             .graph
             .non_scene_graph_inputs(node_id)
-            .map(|(input_id, input)| {
-                Self::widget_for_input(style, node_graph, *node_id, *input_id, input)
-            })
+            .map(|(input_id, input)| Self::widget_for_input(style, node_graph, *input_id, input))
     }
 
     pub fn node_title_bar<'a>(

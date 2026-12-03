@@ -44,7 +44,7 @@ use super::{
     selection_box::{SelectionBox, SelectionBoxMessage},
 };
 
-// pub mod inputs;
+pub mod inputs;
 pub mod nodes;
 
 use nodes::NodeContext;

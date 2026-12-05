@@ -125,7 +125,7 @@ impl NodeOutputData for LightOutputData {
     fn help(&self) -> &str {
         match self {
             Self::Id => indoc! {
-                "An non-physical light. For a physical light use an emissive
+                "A non-physical light. For a physical light use an emissive
                     material on a primitive."
             },
         }

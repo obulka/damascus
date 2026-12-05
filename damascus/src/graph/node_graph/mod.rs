@@ -277,10 +277,7 @@ impl NodeGraph {
             if node_ids.contains(&node_id) {
                 continue;
             }
-            let (_node, disconnected_edges) = new_graph.remove_node(node_id);
-            disconnected_edges.iter().for_each(|(output_id, input_id)| {
-                new_graph.edges.disconnect(output_id, input_id);
-            })
+            let _ = new_graph.remove_node(node_id);
         }
 
         new_graph
@@ -306,28 +303,22 @@ impl NodeGraph {
     pub fn remove_node(&mut self, node_id: NodeId) -> (Node, HashMap<OutputId, InputId>) {
         let mut disconnected_edges = HashMap::<OutputId, InputId>::new();
 
-        self.remove_node_from_cache(&node_id);
-
         let input_ids: Vec<InputId> = self[node_id].input_ids.clone();
         let output_ids: Vec<OutputId> = self[node_id].output_ids.clone();
 
-        for input in input_ids.iter() {
-            self.inputs.remove(*input);
+        for input_id in input_ids.iter() {
+            if let Some(output_id) = self.remove_input(*input_id) {
+                disconnected_edges.insert(output_id, *input_id);
+            }
         }
-        for output in output_ids.iter() {
-            self.outputs.remove(*output);
+        for output_id in output_ids.iter() {
+            for (output_id, input_id) in self.remove_output(*output_id) {
+                disconnected_edges.insert(output_id, input_id);
+            }
         }
 
-        disconnected_edges.extend(
-            self.edges
-                .disconnect_parents_of_children(input_ids.iter())
-                .map(|(output_id, input_id)| (output_id, *input_id)),
-        );
-        disconnected_edges.extend(
-            self.edges
-                .disconnect_children_of_parents(output_ids.iter())
-                .map(|(output_id, input_id)| (*output_id, input_id)),
-        );
+        self.remove_node_from_cache(&node_id);
+
         let removed_node = self.nodes.remove(node_id).expect("Node must exist.");
 
         (removed_node, disconnected_edges)
@@ -355,11 +346,13 @@ impl NodeGraph {
         input_id
     }
 
-    pub fn remove_input(&mut self, input_id: InputId) -> Vec<OutputId> {
+    pub fn remove_input(&mut self, input_id: InputId) -> Option<OutputId> {
+        let disconnected_output_id: Option<OutputId> = self.disconnect_input_id(&input_id);
         let node_id = self[input_id].node_id;
         self[node_id].input_ids.retain(|id| *id != input_id);
         self.inputs.remove(input_id);
-        self.edges.disconnect_parents_of_child(&input_id).collect()
+
+        disconnected_output_id
     }
 
     pub fn add_output(&mut self, node_id: NodeId, name: &str, data: OutputData) -> OutputId {
@@ -371,13 +364,23 @@ impl NodeGraph {
     }
 
     pub fn remove_output(&mut self, output_id: OutputId) -> Vec<(OutputId, InputId)> {
+        let mut disconnected_edges = vec![];
+        for input_id in self
+            .edges
+            .iter_children(&output_id)
+            .copied()
+            .collect::<Vec<_>>()
+            .into_iter()
+        {
+            self.disconnect_input_id(&input_id);
+            disconnected_edges.push((output_id, input_id));
+        }
+
         let node_id = self[output_id].node_id;
         self[node_id].output_ids.retain(|id| *id != output_id);
         self.outputs.remove(output_id);
-        self.edges
-            .disconnect_children_of_parent(&output_id)
-            .map(|input_id| (output_id, input_id))
-            .collect()
+
+        disconnected_edges
     }
 
     pub fn descendants_output_ids(&self, node_id: &NodeId) -> Vec<OutputId> {
@@ -570,14 +573,22 @@ impl NodeGraph {
     }
 
     pub fn connect_output_to_input(&mut self, output_id: OutputId, input_id: InputId) -> bool {
-        if !self.is_valid_edge(output_id, input_id) || !self.edges.connect(output_id, input_id) {
+        if !self.is_valid_edge(output_id, input_id) {
+            return false;
+        }
+
+        let was_already_connected: bool = self.input_is_connected(&input_id);
+
+        if !self.edges.connect(output_id, input_id) {
             return false;
         }
 
         let node_id: NodeId = self[input_id].node_id;
 
-        let node_data: NodeData = self[node_id].data;
-        node_data.dynamic_input_connected(self, input_id);
+        if !was_already_connected {
+            let node_data: NodeData = self[node_id].data;
+            node_data.dynamic_input_connected(self, input_id);
+        }
 
         self.remove_node_from_cache(&node_id);
 

@@ -6694,11 +6694,11 @@
                       {
                         "NodeGraph": {
                           "pan_zoom": {
-                            "zoom": 2.013748,
-                            "reciprocal_zoom": 0.49658647,
+                            "zoom": 0.9999973,
+                            "reciprocal_zoom": 1.0000027,
                             "pan": [
-                              341.98102,
-                              70.583755
+                              19.823477,
+                              36.546753
                             ]
                           }
                         }
@@ -6738,6 +6738,7 @@
       },
       {
         "value": {
+          "node_data": null,
           "label": "Primitive1v1",
           "shape": {
             "center": [
@@ -6754,6 +6755,7 @@
       },
       {
         "value": {
+          "node_data": null,
           "label": "Camera2v1",
           "shape": {
             "center": [
@@ -6770,6 +6772,7 @@
       },
       {
         "value": {
+          "node_data": null,
           "label": "Scene3v1",
           "shape": {
             "center": [
@@ -6786,6 +6789,7 @@
       },
       {
         "value": {
+          "node_data": null,
           "label": "Light4v1",
           "shape": {
             "center": [
@@ -6802,6 +6806,7 @@
       },
       {
         "value": {
+          "node_data": null,
           "label": "RayMarcher5v1",
           "shape": {
             "center": [
@@ -6818,6 +6823,7 @@
       },
       {
         "value": {
+          "node_data": null,
           "label": "Axis6v1",
           "shape": {
             "center": [
@@ -6834,6 +6840,7 @@
       },
       {
         "value": {
+          "node_data": null,
           "label": "Axis7v3",
           "shape": {
             "center": [
@@ -6850,6 +6857,7 @@
       },
       {
         "value": {
+          "node_data": null,
           "label": "Axis8v1",
           "shape": {
             "center": [
@@ -6866,6 +6874,7 @@
       },
       {
         "value": {
+          "node_data": null,
           "label": "Material9v1",
           "shape": {
             "center": [
@@ -6882,6 +6891,7 @@
       },
       {
         "value": {
+          "node_data": null,
           "label": "Grade10v1",
           "shape": {
             "center": [
@@ -6898,6 +6908,7 @@
       },
       {
         "value": {
+          "node_data": null,
           "label": "Axis11v1",
           "shape": {
             "center": [
@@ -6914,6 +6925,7 @@
       },
       {
         "value": {
+          "node_data": null,
           "label": "TextureRead12v1",
           "shape": {
             "center": [
@@ -6930,6 +6942,7 @@
       },
       {
         "value": {
+          "node_data": null,
           "label": "Grade13v1",
           "shape": {
             "center": [
@@ -6946,6 +6959,7 @@
       },
       {
         "value": {
+          "node_data": null,
           "label": "Primitive14v1",
           "shape": {
             "center": [
@@ -6962,6 +6976,7 @@
       },
       {
         "value": {
+          "node_data": null,
           "label": "Axis15v1",
           "shape": {
             "center": [
@@ -6978,6 +6993,7 @@
       },
       {
         "value": {
+          "node_data": null,
           "label": "Material16v1",
           "shape": {
             "center": [
@@ -6994,11 +7010,29 @@
       },
       {
         "value": {
+          "node_data": null,
           "label": "Axis17v1",
           "shape": {
             "center": [
               -31.233223,
               125.06355
+            ],
+            "size": [
+              100.0,
+              33.0
+            ]
+          }
+        },
+        "version": 1
+      },
+      {
+        "value": {
+          "node_data": "Light",
+          "label": "Light18v1",
+          "shape": {
+            "center": [
+              265.86716,
+              41.36399
             ],
             "size": [
               100.0,
@@ -8130,6 +8164,64 @@
               }
             ],
             "data": "Axis"
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "input_ids": [
+              {
+                "idx": 221,
+                "version": 1
+              },
+              {
+                "idx": 222,
+                "version": 1
+              },
+              {
+                "idx": 223,
+                "version": 1
+              },
+              {
+                "idx": 224,
+                "version": 1
+              },
+              {
+                "idx": 225,
+                "version": 1
+              },
+              {
+                "idx": 226,
+                "version": 1
+              },
+              {
+                "idx": 227,
+                "version": 1
+              },
+              {
+                "idx": 228,
+                "version": 1
+              },
+              {
+                "idx": 229,
+                "version": 1
+              },
+              {
+                "idx": 230,
+                "version": 1
+              },
+              {
+                "idx": 231,
+                "version": 1
+              }
+            ],
+            "output_ids": [
+              {
+                "idx": 18,
+                "version": 1
+              }
+            ],
+            "data": "Light"
           },
           "version": 1
         }
@@ -12871,6 +12963,281 @@
             }
           },
           "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 18,
+              "version": 1
+            },
+            "name": "Child",
+            "data": {
+              "SceneGraphId": "None"
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 18,
+              "version": 1
+            },
+            "name": "LightType",
+            "data": {
+              "Enum": {
+                "variant": "AmbientOcclusion",
+                "variants": [
+                  "Directional",
+                  "Point",
+                  "Ambient",
+                  "AmbientOcclusion"
+                ]
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 18,
+              "version": 1
+            },
+            "name": "Direction",
+            "data": {
+              "Vec3": {
+                "x": {
+                  "value": 0.0,
+                  "expression": null
+                },
+                "y": {
+                  "value": -1.0,
+                  "expression": null
+                },
+                "z": {
+                  "value": 0.0,
+                  "expression": null
+                }
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 18,
+              "version": 1
+            },
+            "name": "Position",
+            "data": {
+              "Vec3": {
+                "x": {
+                  "value": 0.0,
+                  "expression": null
+                },
+                "y": {
+                  "value": 1.0,
+                  "expression": null
+                },
+                "z": {
+                  "value": 0.0,
+                  "expression": null
+                }
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 18,
+              "version": 1
+            },
+            "name": "Iterations",
+            "data": {
+              "UInt": {
+                "value": 1,
+                "expression": null
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 18,
+              "version": 1
+            },
+            "name": "Intensity",
+            "data": {
+              "Float": {
+                "value": 1.0,
+                "expression": null
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 18,
+              "version": 1
+            },
+            "name": "Falloff",
+            "data": {
+              "UInt": {
+                "value": 2,
+                "expression": null
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 18,
+              "version": 1
+            },
+            "name": "Colour",
+            "data": {
+              "Vec3": {
+                "x": {
+                  "value": 1.0,
+                  "expression": null
+                },
+                "y": {
+                  "value": 1.0,
+                  "expression": null
+                },
+                "z": {
+                  "value": 1.0,
+                  "expression": null
+                }
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 18,
+              "version": 1
+            },
+            "name": "SoftenShadows",
+            "data": {
+              "Bool": false
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 18,
+              "version": 1
+            },
+            "name": "ShadowHardness",
+            "data": {
+              "Float": {
+                "value": 1.0,
+                "expression": null
+              }
+            }
+          },
+          "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 18,
+              "version": 1
+            },
+            "name": "Axis",
+            "data": {
+              "Mat4": {
+                "x_axis": {
+                  "x": {
+                    "value": 1.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 0.0,
+                    "expression": null
+                  }
+                },
+                "y_axis": {
+                  "x": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 1.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 0.0,
+                    "expression": null
+                  }
+                },
+                "z_axis": {
+                  "x": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 1.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 0.0,
+                    "expression": null
+                  }
+                },
+                "w_axis": {
+                  "x": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "y": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "z": {
+                    "value": 0.0,
+                    "expression": null
+                  },
+                  "w": {
+                    "value": 1.0,
+                    "expression": null
+                  }
+                }
+              }
+            }
+          },
+          "version": 1
         }
       ],
       "outputs": [
@@ -13086,68 +13453,81 @@
             "data": "Mat4"
           },
           "version": 1
+        },
+        {
+          "value": {
+            "node_id": {
+              "idx": 18,
+              "version": 1
+            },
+            "name": "Id",
+            "data": {
+              "SceneGraphId": "Light"
+            }
+          },
+          "version": 1
         }
       ],
       "edges": {
         "parents": {
-          "{\"idx\":123,\"version\":1}": {
-            "idx": 5,
-            "version": 1
-          },
-          "{\"idx\":60,\"version\":1}": {
-            "idx": 4,
-            "version": 1
-          },
           "{\"idx\":189,\"version\":1}": {
             "idx": 14,
             "version": 1
           },
-          "{\"idx\":2,\"version\":1}": {
-            "idx": 16,
+          "{\"idx\":88,\"version\":1}": {
+            "idx": 15,
             "version": 1
           },
           "{\"idx\":55,\"version\":1}": {
             "idx": 6,
             "version": 1
           },
-          "{\"idx\":145,\"version\":1}": {
-            "idx": 9,
-            "version": 1
-          },
-          "{\"idx\":130,\"version\":1}": {
-            "idx": 11,
-            "version": 1
-          },
           "{\"idx\":57,\"version\":1}": {
             "idx": 2,
-            "version": 1
-          },
-          "{\"idx\":59,\"version\":1}": {
-            "idx": 1,
             "version": 1
           },
           "{\"idx\":73,\"version\":1}": {
             "idx": 3,
             "version": 1
           },
-          "{\"idx\":136,\"version\":1}": {
-            "idx": 12,
-            "version": 1
-          },
           "{\"idx\":188,\"version\":1}": {
             "idx": 8,
             "version": 1
           },
-          "{\"idx\":45,\"version\":1}": {
-            "idx": 17,
+          "{\"idx\":130,\"version\":1}": {
+            "idx": 11,
+            "version": 1
+          },
+          "{\"idx\":2,\"version\":1}": {
+            "idx": 16,
             "version": 1
           },
           "{\"idx\":71,\"version\":1}": {
             "idx": 7,
             "version": 3
           },
-          "{\"idx\":88,\"version\":1}": {
-            "idx": 15,
+          "{\"idx\":123,\"version\":1}": {
+            "idx": 5,
+            "version": 1
+          },
+          "{\"idx\":45,\"version\":1}": {
+            "idx": 17,
+            "version": 1
+          },
+          "{\"idx\":60,\"version\":1}": {
+            "idx": 4,
+            "version": 1
+          },
+          "{\"idx\":145,\"version\":1}": {
+            "idx": 9,
+            "version": 1
+          },
+          "{\"idx\":59,\"version\":1}": {
+            "idx": 1,
+            "version": 1
+          },
+          "{\"idx\":136,\"version\":1}": {
+            "idx": 12,
             "version": 1
           }
         },
@@ -13164,57 +13544,15 @@
               "version": 1
             }
           ],
-          "{\"idx\":5,\"version\":1}": [
-            {
-              "idx": 123,
-              "version": 1
-            }
-          ],
-          "{\"idx\":17,\"version\":1}": [
-            {
-              "idx": 45,
-              "version": 1
-            }
-          ],
-          "{\"idx\":1,\"version\":1}": [
-            {
-              "idx": 59,
-              "version": 1
-            }
-          ],
-          "{\"idx\":14,\"version\":1}": [
-            {
-              "idx": 189,
-              "version": 1
-            }
-          ],
           "{\"idx\":2,\"version\":1}": [
             {
               "idx": 57,
               "version": 1
             }
           ],
-          "{\"idx\":3,\"version\":1}": [
-            {
-              "idx": 73,
-              "version": 1
-            }
-          ],
-          "{\"idx\":6,\"version\":1}": [
-            {
-              "idx": 55,
-              "version": 1
-            }
-          ],
           "{\"idx\":16,\"version\":1}": [
             {
               "idx": 2,
-              "version": 1
-            }
-          ],
-          "{\"idx\":7,\"version\":3}": [
-            {
-              "idx": 71,
               "version": 1
             }
           ],
@@ -13236,9 +13574,51 @@
               "version": 1
             }
           ],
+          "{\"idx\":5,\"version\":1}": [
+            {
+              "idx": 123,
+              "version": 1
+            }
+          ],
+          "{\"idx\":17,\"version\":1}": [
+            {
+              "idx": 45,
+              "version": 1
+            }
+          ],
+          "{\"idx\":6,\"version\":1}": [
+            {
+              "idx": 55,
+              "version": 1
+            }
+          ],
+          "{\"idx\":1,\"version\":1}": [
+            {
+              "idx": 59,
+              "version": 1
+            }
+          ],
+          "{\"idx\":7,\"version\":3}": [
+            {
+              "idx": 71,
+              "version": 1
+            }
+          ],
+          "{\"idx\":14,\"version\":1}": [
+            {
+              "idx": 189,
+              "version": 1
+            }
+          ],
           "{\"idx\":4,\"version\":1}": [
             {
               "idx": 60,
+              "version": 1
+            }
+          ],
+          "{\"idx\":3,\"version\":1}": [
+            {
+              "idx": 73,
               "version": 1
             }
           ]
@@ -13269,16 +13649,17 @@
             "idx": 10,
             "version": 1
           },
-          "3": {
-            "idx": 13,
-            "version": 1
-          },
           "1": {
             "idx": 5,
+            "version": 1
+          },
+          "3": {
+            "idx": 13,
             "version": 1
           }
         },
         "node_context": {
+          "node_data": null,
           "label": "Viewport1v1",
           "shape": {
             "center": [

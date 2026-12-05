@@ -534,12 +534,17 @@ impl NodeGraph {
                         .input_position(input_index as f32, connectable_input_count as f32);
 
                     if (input_position - cursor_position).length() <= input_path_radius {
-                        let input_id: InputId = node_graph.graph[node_id].input_ids[input_index];
-                        self.connection_in_progress.0 = Some(input_id);
-
-                        return node_graph
+                        let input_id: Option<InputId> = node_graph
                             .graph
-                            .connect_output_to_input(output_id, input_id);
+                            .outputable_input_id_at_index(&node_id, input_index)
+                            .copied();
+                        self.connection_in_progress.0 = input_id;
+
+                        if let Some(input_id) = input_id {
+                            return node_graph
+                                .graph
+                                .connect_output_to_input(output_id, input_id);
+                        }
                     }
                 }
             }

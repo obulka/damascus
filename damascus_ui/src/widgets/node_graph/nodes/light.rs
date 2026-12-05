@@ -58,6 +58,18 @@ impl InputContext for LightContext {
                         },
                     }
                 }
+                Self::Inputs::ShadowHardness => {
+                    let Ok(input) = node_graph.node_input(&node_id, &Self::Inputs::SoftenShadows)
+                    else {
+                        return false;
+                    };
+
+                    let Ok(soften_shadows) = input.data.as_bool() else {
+                        return false;
+                    };
+
+                    !soften_shadows
+                }
                 _ => false,
             },
             Err(_parse_error) => false,

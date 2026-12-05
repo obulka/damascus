@@ -33,8 +33,8 @@ pub enum LightInputData {
     Intensity,
     Falloff,
     Colour,
-    ShadowHardness,
     SoftenShadows,
+    ShadowHardness,
     Axis,
 }
 
@@ -52,8 +52,8 @@ impl NodeInputData for LightInputData {
             Self::Intensity => InputData::float(default_light.intensity),
             Self::Falloff => InputData::unsigned_integer(default_light.falloff),
             Self::Colour => InputData::vec3(default_light.colour),
-            Self::ShadowHardness => InputData::float(default_light.shadow_hardness),
             Self::SoftenShadows => InputData::Bool(default_light.soften_shadows),
+            Self::ShadowHardness => InputData::float(default_light.shadow_hardness),
             Self::Axis => InputData::mat4(Mat4::IDENTITY),
         }
     }
@@ -77,11 +77,11 @@ impl NodeInputData for LightInputData {
             Self::Intensity => "The time-averaged power on the surface of the light.",
             Self::Falloff => "The exponent of the falloff (point lights only).",
             Self::Colour => "The light colour.",
-            Self::ShadowHardness => "The hardness of softened shadows.",
             Self::SoftenShadows => indoc! {
                 "If enabled, the shadows will be softened (directional and
                     point lights only)."
             },
+            Self::ShadowHardness => "The hardness of softened shadows.",
             Self::Axis => indoc! {
                 "The world matrix to apply to the light (point and
                     directional only).\n

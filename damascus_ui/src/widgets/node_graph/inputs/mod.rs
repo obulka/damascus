@@ -6,6 +6,8 @@
 use damascus::graph::node_graph::{NodeGraph, inputs::InputId};
 
 pub trait InputContext {
+    type Inputs;
+
     fn hidden(_node_graph: &NodeGraph, _input_id: InputId) -> bool {
         false
     }

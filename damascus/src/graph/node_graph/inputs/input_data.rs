@@ -274,6 +274,16 @@ impl InputData {
         }
     }
 
+    pub fn as_enum<E: Enumerator>(&self) -> NodeResult<E> {
+        match self {
+            InputData::Enum(value) => Ok(value.as_enumerator()),
+            _ => Err(NodeErrors::InputDowncastError {
+                data: self.clone(),
+                conversion_to: type_name::<E>().to_string(),
+            }),
+        }
+    }
+
     pub fn try_to_enum<E: Enumerator>(self) -> NodeResult<E> {
         match self {
             InputData::Enum(value) => Ok(value.as_enumerator()),

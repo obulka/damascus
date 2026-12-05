@@ -19,9 +19,11 @@ use crate::{type_conversion::ToPath, widgets::pan_zoom::PanZoom};
 use super::inputs::InputContext;
 
 mod light;
+mod primitive;
 mod ray_marcher;
 
 pub use light::LightContext;
+pub use primitive::PrimitiveContext;
 pub use ray_marcher::RayMarcherContext;
 
 #[derive(Clone, Debug, Default, serde::Serialize, serde::Deserialize)]
@@ -121,18 +123,12 @@ impl NodeContext {
 impl InputContext for NodeContext {
     type Inputs = ();
 
-    // fn disabled(&self, node_graph: &NodeGraph, input_id: InputId) -> bool {
-    //     false
-    // }
-
     fn hidden(node_graph: &NodeGraph, input_id: InputId) -> bool {
         let node_id: NodeId = node_graph[input_id].node_id;
 
         match node_graph[node_id].data {
             NodeData::Light => LightContext::hidden(node_graph, input_id),
-            // Self::Primitive => {
-
-            // }
+            NodeData::Primitive => PrimitiveContext::hidden(node_graph, input_id),
             NodeData::RayMarcher => RayMarcherContext::hidden(node_graph, input_id),
             _ => false,
         }

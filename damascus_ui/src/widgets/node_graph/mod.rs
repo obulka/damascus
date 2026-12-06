@@ -31,7 +31,7 @@ use crate::{
     app::Context,
     type_conversion::{FromGlam, ToPath},
     widgets::{
-        properties::PropertiesId,
+        properties::{PropertiesContext, PropertiesId},
         style::Style,
         viewport::{ViewportContext, ViewportId, Viewports},
     },
@@ -848,8 +848,10 @@ impl NodeGraph {
             && let Some(properties) = properties_context.get_mut(properties_id)
         {
             properties.open(node_id);
+            PropertiesContext::scroll_to_top(properties_id)
+        } else {
+            iced::Task::none()
         }
-        iced::Task::none()
     }
 
     pub fn draw_selection_box(

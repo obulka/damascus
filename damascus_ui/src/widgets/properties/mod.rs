@@ -45,6 +45,12 @@ impl fmt::Display for PropertiesId {
     }
 }
 
+impl Into<iced::widget::Id> for PropertiesId {
+    fn into(self) -> iced::widget::Id {
+        iced::widget::Id::from(self.to_string())
+    }
+}
+
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct PropertiesContext {
     pub open_properties: IndexSet<NodeId>,
@@ -70,6 +76,16 @@ impl PropertiesContext {
 
     pub fn close_nodes(&mut self, node_ids: &IndexSet<NodeId>) {
         self.open_properties = self.open_properties.difference(node_ids).copied().collect();
+    }
+
+    pub fn scroll_to_top<T>(properties_id: PropertiesId) -> iced::Task<T> {
+        iced::widget::operation::scroll_to(
+            properties_id,
+            iced::widget::scrollable::AbsoluteOffset {
+                x: None,
+                y: Some(0.),
+            },
+        )
     }
 }
 
@@ -653,9 +669,11 @@ impl Widget<PropertiesMessage> for Properties {
                     && let Some(properties_context) = properties.get_mut(properties_id)
                 {
                     properties_context.open(node_id);
-                }
 
-                iced::Task::none()
+                    PropertiesContext::scroll_to_top(properties_id)
+                } else {
+                    iced::Task::none()
+                }
             }
             PropertiesMessage::CloseNodeProperties(properties_id, ref node_id) => {
                 if properties_id == self.properties_id
@@ -764,6 +782,11 @@ impl Widget<PropertiesMessage> for Properties {
             .padding(style.padding())
             .spacing(style.spacing()),
         )
+        .id(if let Some(properties_id) = self.properties_id {
+            properties_id.into()
+        } else {
+            iced::widget::Id::unique()
+        })
         .spacing(style.spacing())
         .into()
     }

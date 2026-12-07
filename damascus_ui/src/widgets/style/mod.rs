@@ -227,14 +227,19 @@ impl Style {
         tooltip: impl iced::widget::text::IntoFragment<'a>,
         path: &str,
         on_input: impl Fn(String) -> Message + 'a,
+        disabled: bool,
     ) -> iced::Element<'a, Message> {
+        let text_input = iced::widget::text_input("", &path)
+            .width(iced::Length::FillPortion(4))
+            .padding(self.padding())
+            .size(self.text_size());
         iced::widget::row![
             self.tooltip_label(label, tooltip),
-            iced::widget::text_input("", &path)
-                .width(iced::Length::FillPortion(4))
-                .padding(self.padding())
-                .size(self.text_size())
-                .on_input(on_input)
+            if disabled {
+                text_input
+            } else {
+                text_input.on_input(on_input)
+            }
         ]
         .align_y(iced::Alignment::Center)
         .spacing(self.spacing())
@@ -247,14 +252,19 @@ impl Style {
         tooltip: impl iced::widget::text::IntoFragment<'a>,
         value: bool,
         on_toggle: impl Fn(bool) -> Message + 'a,
+        disabled: bool,
     ) -> iced::Element<'a, Message> {
+        let checkbox = iced::widget::checkbox(value)
+            .spacing(self.spacing())
+            .text_size(self.text_size())
+            .width(iced::Length::FillPortion(4));
         iced::widget::row![
             self.tooltip_label(label, tooltip),
-            iced::widget::checkbox(value)
-                .spacing(self.spacing())
-                .text_size(self.text_size())
-                .width(iced::Length::FillPortion(4))
-                .on_toggle(on_toggle),
+            if disabled {
+                checkbox
+            } else {
+                checkbox.on_toggle(on_toggle)
+            }
         ]
         .align_y(iced::Alignment::Center)
         .spacing(self.spacing())
@@ -267,34 +277,41 @@ impl Style {
         tooltip: impl iced::widget::text::IntoFragment<'a>,
         value: &BVec3,
         on_toggle: impl Fn(usize, bool) -> Message + Clone + 'a,
+        disabled: bool,
     ) -> iced::Element<'a, Message> {
         iced::widget::row![
             self.tooltip_label(label, tooltip),
             iced::widget::row![
-                self.text("x"),
-                iced::widget::checkbox(value.x)
-                    .spacing(self.spacing())
-                    .text_size(self.text_size())
-                    .on_toggle({
+                self.checkbox(
+                    "x",
+                    "x element of the bvec",
+                    value.x,
+                    {
                         let on_toggle = on_toggle.clone();
                         move |value| -> Message { on_toggle(0, value) }
-                    }),
-                self.text("y"),
-                iced::widget::checkbox(value.y)
-                    .spacing(self.spacing())
-                    .text_size(self.text_size())
-                    .on_toggle({
+                    },
+                    disabled
+                ),
+                self.checkbox(
+                    "y",
+                    "y element of the bvec",
+                    value.x,
+                    {
                         let on_toggle = on_toggle.clone();
                         move |value| -> Message { on_toggle(1, value) }
-                    }),
-                self.text("z"),
-                iced::widget::checkbox(value.z)
-                    .spacing(self.spacing())
-                    .text_size(self.text_size())
-                    .on_toggle({
+                    },
+                    disabled
+                ),
+                self.checkbox(
+                    "z",
+                    "z element of the bvec",
+                    value.x,
+                    {
                         let on_toggle = on_toggle.clone();
                         move |value| -> Message { on_toggle(2, value) }
-                    }),
+                    },
+                    disabled
+                ),
             ]
             .align_y(iced::Alignment::Center)
             .spacing(self.spacing())
@@ -505,6 +522,7 @@ impl Style {
         enumerator: &Enum,
         on_change: F,
         tooltip: impl iced::widget::text::IntoFragment<'a>,
+        _disabled: bool, // TODO use this once we migrate to 0.15
     ) -> iced::Element<'a, Message>
     where
         F: Fn(String) -> Message + 'static,
@@ -555,6 +573,7 @@ impl Style {
         picked: E,
         on_change: F,
         tooltip: impl iced::widget::text::IntoFragment<'a>,
+        disabled: bool,
     ) -> iced::Element<'a, Message>
     where
         E: Enumerator,
@@ -571,6 +590,7 @@ impl Style {
                 })
             },
             tooltip,
+            disabled,
         )
     }
 
@@ -579,14 +599,19 @@ impl Style {
         placeholder: &str,
         value: &str,
         on_input: impl Fn(String) -> Message + 'a,
+        disabled: bool,
     ) -> iced::widget::TextInput<'a, Message>
     where
         Message: Clone + 'a,
     {
-        iced::widget::TextInput::new(placeholder, value)
+        let text_input = iced::widget::TextInput::new(placeholder, value)
             .size(self.text_size())
-            .padding(self.padding())
-            .on_input(on_input)
+            .padding(self.padding());
+        if !disabled {
+            text_input.on_input(on_input)
+        } else {
+            text_input
+        }
     }
 
     pub fn number_input<'a, T, Message>(
@@ -594,6 +619,7 @@ impl Style {
         value: &impl ExpressionData<T>,
         on_input: impl Fn(String) -> Message + 'a,
         fill_portion: u16,
+        disabled: bool,
     ) -> iced::widget::Tooltip<'a, Message>
     where
         T: Num
@@ -622,6 +648,7 @@ impl Style {
                     &default_value
                 },
                 on_input,
+                disabled,
             )
             .font(iced::Font::MONOSPACE)
             .width(iced::Length::FillPortion(fill_portion))
@@ -651,6 +678,7 @@ impl Style {
         on_change: impl Fn(T) -> Message + 'static,
         tooltip: impl iced::widget::text::IntoFragment<'a>,
         scale_portion: u16,
+        disabled: bool,
     ) -> iced::Element<'a, Message>
     where
         T: Num
@@ -671,8 +699,8 @@ impl Style {
     {
         iced::widget::row![
             self.tooltip_label(name, tooltip),
-            self.number_input(value, on_input, scale_portion),
-            iced::widget::slider(suggested_range, value.value(), on_change)
+            self.number_input(value, on_input, scale_portion, disabled),
+            iced::widget::slider(suggested_range, value.value(), on_change) // TODO only use on_change if not disabled ocne we migrate to 0.15
                 .step(step)
                 .width(iced::Length::FillPortion(3 * scale_portion))
                 .height(self.text_size() + 2. * self.padding()),
@@ -689,6 +717,7 @@ impl Style {
         on_input: impl Fn(usize, String) -> Message + 'a + Clone,
         tooltip: impl iced::widget::text::IntoFragment<'a>,
         scale_portion: u16,
+        disabled: bool,
     ) -> iced::Element<'a, Message>
     where
         T: Num
@@ -717,6 +746,7 @@ impl Style {
                         move |value| on_input_clone(0, value)
                     },
                     scale_portion,
+                    disabled,
                 ),
                 self.number_input(
                     value.y(),
@@ -725,6 +755,7 @@ impl Style {
                         move |value| on_input_clone(1, value)
                     },
                     scale_portion,
+                    disabled,
                 ),
             ]
             .spacing(self.spacing())
@@ -742,6 +773,7 @@ impl Style {
         on_input: impl Fn(usize, String) -> Message + 'a + Clone,
         tooltip: impl iced::widget::text::IntoFragment<'a>,
         scale_portion: u16,
+        disabled: bool,
     ) -> iced::Element<'a, Message>
     where
         T: Num
@@ -770,6 +802,7 @@ impl Style {
                         move |value| on_input_clone(0, value)
                     },
                     scale_portion,
+                    disabled,
                 ),
                 self.number_input(
                     value.y(),
@@ -778,6 +811,7 @@ impl Style {
                         move |value| on_input_clone(1, value)
                     },
                     scale_portion,
+                    disabled,
                 ),
                 self.number_input(
                     value.z(),
@@ -786,6 +820,7 @@ impl Style {
                         move |value| on_input_clone(2, value)
                     },
                     scale_portion,
+                    disabled,
                 ),
             ]
             .spacing(self.spacing())
@@ -803,6 +838,7 @@ impl Style {
         on_input: impl Fn(usize, String) -> Message + 'a + Clone,
         tooltip: impl iced::widget::text::IntoFragment<'a>,
         scale_portion: u16,
+        disabled: bool,
     ) -> iced::Element<'a, Message>
     where
         T: Num
@@ -830,6 +866,7 @@ impl Style {
                     move |value| on_input_clone(0, value)
                 },
                 scale_portion,
+                disabled,
             ),
             self.number_input(
                 value.y(),
@@ -838,6 +875,7 @@ impl Style {
                     move |value| on_input_clone(1, value)
                 },
                 scale_portion,
+                disabled,
             ),
             self.number_input(
                 value.z(),
@@ -846,6 +884,7 @@ impl Style {
                     move |value| on_input_clone(2, value)
                 },
                 scale_portion,
+                disabled,
             ),
             self.number_input(
                 value.w(),
@@ -854,6 +893,7 @@ impl Style {
                     move |value| on_input_clone(3, value)
                 },
                 scale_portion,
+                disabled,
             ),
         ]
         .align_y(iced::Alignment::Center)
@@ -867,6 +907,7 @@ impl Style {
         value: &impl Mat3<T>,
         on_input: impl Fn(usize, usize, String) -> Message + 'a + Clone,
         tooltip: impl iced::widget::text::IntoFragment<'a>,
+        disabled: bool,
     ) -> iced::Element<'a, Message>
     where
         T: Num
@@ -898,6 +939,7 @@ impl Style {
                     },
                     "first column",
                     5,
+                    disabled,
                 ),
                 self.vec3(
                     "y",
@@ -908,6 +950,7 @@ impl Style {
                     },
                     "second column",
                     5,
+                    disabled,
                 ),
                 self.vec3(
                     "z",
@@ -918,6 +961,7 @@ impl Style {
                     },
                     "third column",
                     5,
+                    disabled,
                 ),
             ]
             .width(iced::Length::FillPortion(4)),
@@ -933,6 +977,7 @@ impl Style {
         value: &impl Mat4<T>,
         on_input: impl Fn(usize, usize, String) -> Message + 'a + Clone,
         tooltip: impl iced::widget::text::IntoFragment<'a>,
+        disabled: bool,
     ) -> iced::Element<'a, Message>
     where
         T: Num
@@ -964,6 +1009,7 @@ impl Style {
                     },
                     "first column",
                     4,
+                    disabled,
                 ),
                 self.vec4(
                     "y",
@@ -974,6 +1020,7 @@ impl Style {
                     },
                     "second column",
                     4,
+                    disabled,
                 ),
                 self.vec4(
                     "z",
@@ -984,6 +1031,7 @@ impl Style {
                     },
                     "third column",
                     4,
+                    disabled,
                 ),
                 self.vec4(
                     "w",
@@ -994,6 +1042,7 @@ impl Style {
                     },
                     "fourth column",
                     4,
+                    disabled,
                 ),
             ]
             .width(iced::Length::FillPortion(4)),
@@ -1009,6 +1058,7 @@ impl Style {
         menu_title: String,
         icon: Option<iced_core::Svg>,
         on_select: impl Fn(T) -> Message + 'a,
+        _disabled: bool, // TODO use this once we migrate to 0.15
     ) -> menu::DropdownMenu<'a, T, L, Message>
     where
         T: ToString + PartialEq + Clone + 'a,

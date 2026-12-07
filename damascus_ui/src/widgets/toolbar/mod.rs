@@ -228,6 +228,7 @@ impl Widget<ToolbarMessage> for Toolbar {
                     menu_option.variant(),
                     None,
                     |option| -> ToolbarMessage { ToolbarMessage::from_str(&option).into() },
+                    false,
                 )
                 .into()
         }))

@@ -154,6 +154,7 @@ impl Properties {
         label: String,
         tooltip: String,
         value: &Enum,
+        disabled: bool,
     ) -> iced::Element<'a, PropertiesMessage> {
         let new_value = value.clone();
         style.pick_list(
@@ -166,6 +167,7 @@ impl Properties {
                 )
             },
             tooltip,
+            disabled,
         )
     }
 
@@ -175,10 +177,15 @@ impl Properties {
         label: String,
         tooltip: String,
         value: bool,
+        disabled: bool,
     ) -> iced::Element<'a, PropertiesMessage> {
-        style.checkbox(label, tooltip, value, move |value| {
-            PropertiesMessage::InputDataChanged(input_id, InputData::Bool(value))
-        })
+        style.checkbox(
+            label,
+            tooltip,
+            value,
+            move |value| PropertiesMessage::InputDataChanged(input_id, InputData::Bool(value)),
+            disabled,
+        )
     }
 
     pub fn bvec3_widget<'a>(
@@ -187,10 +194,17 @@ impl Properties {
         label: String,
         tooltip: String,
         value: &BVec3,
+        disabled: bool,
     ) -> iced::Element<'a, PropertiesMessage> {
-        style.bvec3(label, tooltip, value, move |index, value| {
-            PropertiesMessage::InputDataChangedAtIndex(input_id, index, value.to_string())
-        })
+        style.bvec3(
+            label,
+            tooltip,
+            value,
+            move |index, value| {
+                PropertiesMessage::InputDataChangedAtIndex(input_id, index, value.to_string())
+            },
+            disabled,
+        )
     }
 
     pub fn filepath_widget<'a>(
@@ -199,10 +213,15 @@ impl Properties {
         label: String,
         tooltip: String,
         value: &str,
+        disabled: bool,
     ) -> iced::Element<'a, PropertiesMessage> {
-        style.filepath(label, tooltip, value, move |value| {
-            PropertiesMessage::InputDataChanged(input_id, InputData::Filepath(value))
-        })
+        style.filepath(
+            label,
+            tooltip,
+            value,
+            move |value| PropertiesMessage::InputDataChanged(input_id, InputData::Filepath(value)),
+            disabled,
+        )
     }
 
     pub fn int_widget<'a>(
@@ -213,6 +232,7 @@ impl Properties {
         suggested_range: Option<RangeInclusive<f64>>,
         range: Option<Range<f64>>,
         value: &Integer,
+        disabled: bool,
     ) -> iced::Element<'a, PropertiesMessage> {
         let (suggested_range_start, suggested_range_end) =
             suggested_range.unwrap_or(0.0..=100.0).into_inner();
@@ -239,6 +259,7 @@ impl Properties {
                 on_change,
                 tooltip,
                 1,
+                disabled,
             )
         } else {
             style.slider(
@@ -251,6 +272,7 @@ impl Properties {
                 on_change,
                 tooltip,
                 1,
+                disabled,
             )
         }
     }
@@ -263,6 +285,7 @@ impl Properties {
         suggested_range: Option<RangeInclusive<f64>>,
         range: Option<Range<f64>>,
         value: &UnsignedInteger,
+        disabled: bool,
     ) -> iced::Element<'a, PropertiesMessage> {
         let (suggested_range_start, suggested_range_end) =
             suggested_range.unwrap_or(0.0..=100.0).into_inner();
@@ -292,6 +315,7 @@ impl Properties {
                 on_change,
                 tooltip,
                 1,
+                disabled,
             )
         } else {
             style.slider(
@@ -304,6 +328,7 @@ impl Properties {
                 on_change,
                 tooltip,
                 1,
+                disabled,
             )
         }
     }
@@ -316,6 +341,7 @@ impl Properties {
         suggested_range: Option<RangeInclusive<f64>>,
         range: Option<Range<f64>>,
         value: &Float,
+        disabled: bool,
     ) -> iced::Element<'a, PropertiesMessage> {
         let (suggested_range_start, suggested_range_end) =
             suggested_range.unwrap_or(0.0..=1.0).into_inner();
@@ -342,6 +368,7 @@ impl Properties {
                 on_change,
                 tooltip,
                 1,
+                disabled,
             )
         } else {
             style.slider(
@@ -354,6 +381,7 @@ impl Properties {
                 on_change,
                 tooltip,
                 1,
+                disabled,
             )
         }
     }
@@ -364,6 +392,7 @@ impl Properties {
         label: String,
         tooltip: String,
         value: &impl Vec2<T>,
+        disabled: bool,
     ) -> iced::Element<'a, PropertiesMessage>
     where
         T: Num
@@ -385,7 +414,7 @@ impl Properties {
             PropertiesMessage::InputDataChangedAtIndex(input_id, index, expression)
         };
 
-        style.vec2(label, value, on_input, tooltip, 1)
+        style.vec2(label, value, on_input, tooltip, 1, disabled)
     }
 
     pub fn vec3_widget<'a, T>(
@@ -394,6 +423,7 @@ impl Properties {
         label: String,
         tooltip: String,
         value: &impl Vec3<T>,
+        disabled: bool,
     ) -> iced::Element<'a, PropertiesMessage>
     where
         T: Num
@@ -415,7 +445,7 @@ impl Properties {
             PropertiesMessage::InputDataChangedAtIndex(input_id, index, expression)
         };
 
-        style.vec3(label, value, on_input, tooltip, 1)
+        style.vec3(label, value, on_input, tooltip, 1, disabled)
     }
 
     pub fn vec4_widget<'a, T>(
@@ -424,6 +454,7 @@ impl Properties {
         label: String,
         tooltip: String,
         value: &impl Vec4<T>,
+        disabled: bool,
     ) -> iced::Element<'a, PropertiesMessage>
     where
         T: Num
@@ -445,7 +476,7 @@ impl Properties {
             PropertiesMessage::InputDataChangedAtIndex(input_id, index, expression)
         };
 
-        style.vec4(label, value, on_input, tooltip, 1)
+        style.vec4(label, value, on_input, tooltip, 1, disabled)
     }
 
     pub fn mat3_widget<'a>(
@@ -454,12 +485,13 @@ impl Properties {
         label: String,
         tooltip: String,
         value: &Mat3f,
+        disabled: bool,
     ) -> iced::Element<'a, PropertiesMessage> {
         let on_input = move |column, row, expression| -> PropertiesMessage {
             PropertiesMessage::InputDataChangedAtPosition(input_id, column, row, expression)
         };
 
-        style.mat3(label, value, on_input, tooltip)
+        style.mat3(label, value, on_input, tooltip, disabled)
     }
 
     pub fn mat4_widget<'a>(
@@ -468,12 +500,13 @@ impl Properties {
         label: String,
         tooltip: String,
         value: &Mat4f,
+        disabled: bool,
     ) -> iced::Element<'a, PropertiesMessage> {
         let on_input = move |column, row, expression| -> PropertiesMessage {
             PropertiesMessage::InputDataChangedAtPosition(input_id, column, row, expression)
         };
 
-        style.mat4(label, value, on_input, tooltip)
+        style.mat4(label, value, on_input, tooltip, disabled)
     }
 
     pub fn widget_for_input<'a>(
@@ -488,14 +521,16 @@ impl Properties {
 
         let label: String = label_from_pascal(&input.name);
         let tooltip: String = input.input_help(&node_graph.graph);
-        // let disabled: bool = NodeContext::disabled(&node_graph.graph, input_id);
+        let disabled: bool = NodeContext::disabled(&node_graph.graph, input_id);
         let suggested_range: Option<RangeInclusive<f64>> =
             input.input_suggested_range(&node_graph.graph);
         let range: Option<Range<f64>> = input.input_range(&node_graph.graph);
         match input.data {
-            InputData::Bool(value) => Self::bool_widget(style, input_id, label, tooltip, value),
+            InputData::Bool(value) => {
+                Self::bool_widget(style, input_id, label, tooltip, value, disabled)
+            }
             InputData::BVec3(ref value) => {
-                Self::bvec3_widget(style, input_id, label, tooltip, value)
+                Self::bvec3_widget(style, input_id, label, tooltip, value, disabled)
             }
             InputData::Int(ref value) => Self::int_widget(
                 style,
@@ -505,6 +540,7 @@ impl Properties {
                 suggested_range,
                 range,
                 value,
+                disabled,
             ),
             InputData::UInt(ref value) => Self::uint_widget(
                 style,
@@ -514,12 +550,13 @@ impl Properties {
                 suggested_range,
                 range,
                 value,
+                disabled,
             ),
             InputData::UVec2(ref value) => {
-                Self::vec2_widget(style, input_id, label, tooltip, value)
+                Self::vec2_widget(style, input_id, label, tooltip, value, disabled)
             }
             InputData::UVec3(ref value) => {
-                Self::vec3_widget(style, input_id, label, tooltip, value)
+                Self::vec3_widget(style, input_id, label, tooltip, value, disabled)
             }
             InputData::Float(ref value) => Self::float_widget(
                 style,
@@ -529,15 +566,28 @@ impl Properties {
                 suggested_range,
                 range,
                 value,
+                disabled,
             ),
-            InputData::Vec2(ref value) => Self::vec2_widget(style, input_id, label, tooltip, value),
-            InputData::Vec3(ref value) => Self::vec3_widget(style, input_id, label, tooltip, value),
-            InputData::Vec4(ref value) => Self::vec4_widget(style, input_id, label, tooltip, value),
-            InputData::Mat3(ref value) => Self::mat3_widget(style, input_id, label, tooltip, value),
-            InputData::Mat4(ref value) => Self::mat4_widget(style, input_id, label, tooltip, value),
-            InputData::Enum(ref value) => Self::enum_widget(style, input_id, label, tooltip, value),
+            InputData::Vec2(ref value) => {
+                Self::vec2_widget(style, input_id, label, tooltip, value, disabled)
+            }
+            InputData::Vec3(ref value) => {
+                Self::vec3_widget(style, input_id, label, tooltip, value, disabled)
+            }
+            InputData::Vec4(ref value) => {
+                Self::vec4_widget(style, input_id, label, tooltip, value, disabled)
+            }
+            InputData::Mat3(ref value) => {
+                Self::mat3_widget(style, input_id, label, tooltip, value, disabled)
+            }
+            InputData::Mat4(ref value) => {
+                Self::mat4_widget(style, input_id, label, tooltip, value, disabled)
+            }
+            InputData::Enum(ref value) => {
+                Self::enum_widget(style, input_id, label, tooltip, value, disabled)
+            }
             InputData::Filepath(ref value) => {
-                Self::filepath_widget(style, input_id, label, tooltip, value)
+                Self::filepath_widget(style, input_id, label, tooltip, value, disabled)
             }
             _ => style.text(label_from_pascal(&input.name)).into(),
         }

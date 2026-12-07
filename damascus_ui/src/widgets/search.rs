@@ -104,6 +104,7 @@ where
                     "Search for a node",
                     &self.search,
                     |new_search| -> SearchMessage<E> { SearchMessage::UpdateSearch(new_search) },
+                    false,
                 )
                 .id(self.text_input_id.clone()),
             iced::widget::scrollable(

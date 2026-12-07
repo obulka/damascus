@@ -554,6 +554,7 @@ impl Widget<ViewportMessage> for Viewport {
             |value| -> ViewportMessage { ViewportMessage::GainChanged(Float::new(value)) },
             "The gain to apply in the viewer.",
             3,
+            false,
         );
         let current_gamma: f32 = self.viewport_primitive.gamma.value();
         let gamma = style.slider(
@@ -568,6 +569,7 @@ impl Widget<ViewportMessage> for Viewport {
             |value| -> ViewportMessage { ViewportMessage::GammaChanged(Float::new(value)) },
             "The gamma to apply in the viewer.",
             3,
+            false,
         );
 
         let toolbar = iced::widget::row![gain, gamma];

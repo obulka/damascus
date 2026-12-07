@@ -398,6 +398,7 @@ impl Widget<PanelMessage> for Panel {
                             move |option| -> PanelMessage {
                                 PanelMessage::Pane(id, TabMessage::from_str(&option).into())
                             },
+                            false,
                         ),
                         "New tab"
                     ),

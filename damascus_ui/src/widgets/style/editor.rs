@@ -232,6 +232,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             style.theme,
             |theme| -> StyleEditorMessage { StyleEditorData::Theme(theme).into() },
             "The colour scheme of the UI",
+            false,
         );
         let text_size = style.slider(
             StyleEditorFields::TextSize.variant_label(),
@@ -250,6 +251,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             |value| -> StyleEditorMessage { StyleEditorData::TextSize(value.into()).into() },
             "The default global text size",
             1,
+            false,
         );
         let scale = style.slider(
             StyleEditorFields::Scale.variant_label(),
@@ -264,6 +266,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             |value| -> StyleEditorMessage { StyleEditorData::Scale(value.max(0.1).into()).into() },
             "Scale the UI up or down",
             1,
+            false,
         );
         let border_width = style.slider(
             StyleEditorFields::BorderWidth.variant_label(),
@@ -282,6 +285,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             |value| -> StyleEditorMessage { StyleEditorData::BorderWidth(value.into()).into() },
             "The width of borders in the UI",
             1,
+            false,
         );
         let spacing = style.slider(
             StyleEditorFields::Spacing.variant_label(),
@@ -300,6 +304,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             |value| -> StyleEditorMessage { StyleEditorData::Spacing(value.into()).into() },
             "The spacing between UI elements",
             1,
+            false,
         );
         let padding = style.slider(
             StyleEditorFields::Padding.variant_label(),
@@ -318,6 +323,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             |value| -> StyleEditorMessage { StyleEditorData::Padding(value.into()).into() },
             "The padding around UI elements",
             1,
+            false,
         );
         let icon_size = style.slider(
             StyleEditorFields::IconSize.variant_label(),
@@ -329,6 +335,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             |value| -> StyleEditorMessage { StyleEditorData::IconSize(value.into()).into() },
             "The size of icon buttons",
             1,
+            false,
         );
         let leeway = style.slider(
             StyleEditorFields::Leeway.variant_label(),
@@ -347,6 +354,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             |value| -> StyleEditorMessage { StyleEditorData::Leeway(value.into()).into() },
             "The tolerance around grabbable elements",
             1,
+            false,
         );
         let modal_opacity = style.slider(
             StyleEditorFields::ModalOpacity.variant_label(),
@@ -365,6 +373,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             |value| -> StyleEditorMessage { StyleEditorData::ModalOpacity(value.into()).into() },
             "The opacity of the background when in a modal context",
             1,
+            false,
         );
         let viewer_zoom_sensitivity = style.slider(
             StyleEditorFields::ViewerZoomSensitivity.variant_label(),
@@ -385,6 +394,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             },
             "The sensitivity of the mouse scroll wheel when zooming in the viewer",
             1,
+            false,
         );
         let float_input_step = style.slider(
             StyleEditorFields::FloatInputStep.variant_label(),
@@ -403,6 +413,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             |value| -> StyleEditorMessage { StyleEditorData::FloatInputStep(value.into()).into() },
             "The minimum step between floating point numbers when dragging sliders",
             1,
+            false,
         );
         // let example_colour = style.colour_picker(
         //     StyleEditorFields::ExampleColour.variant_label(),
@@ -440,6 +451,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             |value| -> StyleEditorMessage { StyleEditorData::TextZoomCutoff(value.into()).into() },
             "If you zoom out past this value, text will stop rendering in the node graph",
             1,
+            false,
         );
         let connection_line_width = style.slider(
             StyleEditorFields::ConnectionLineWidth.variant_label(),
@@ -460,6 +472,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             },
             "The width of the lines representing connections between nodes",
             1,
+            false,
         );
         let inactive_connection_line_scale = style.slider(
             StyleEditorFields::InactiveConnectionLineScale.variant_label(),
@@ -480,6 +493,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             },
             "The width of lines representing the inactive viewport connections",
             1,
+            false,
         );
         let node_input_radius = style.slider(
             StyleEditorFields::NodeInputRadius.variant_label(),
@@ -498,6 +512,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             |value| -> StyleEditorMessage { StyleEditorData::NodeInputRadius(value.into()).into() },
             "The radius of the circular inputs on nodes",
             1,
+            false,
         );
         let node_output_radius = style.slider(
             StyleEditorFields::NodeOutputRadius.variant_label(),
@@ -518,6 +533,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             },
             "The radius of the circular outputs on nodes",
             1,
+            false,
         );
         let node_selected_border_width = style.slider(
             StyleEditorFields::NodeSelectedBorderWidth.variant_label(),
@@ -538,6 +554,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             },
             "The width of the border that is drawn on selected nodes",
             1,
+            false,
         );
 
         let selection_box_border_width = style.slider(
@@ -559,6 +576,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             },
             "The opaque border width of any selection boxes",
             1,
+            false,
         );
         let selection_box_alpha = style.slider(
             StyleEditorFields::SelectionBoxAlpha.variant_label(),
@@ -579,6 +597,7 @@ impl Widget<StyleEditorMessage> for StyleEditor {
             },
             "The opacity of any selection boxes",
             1,
+            false,
         );
         iced::widget::scrollable(
             iced::widget::column![
